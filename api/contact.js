@@ -3,7 +3,7 @@
  * POST /api/contact
  * 必要な環境変数: RESEND_API_KEY
  * 任意: MAIL_TO（届け先。未設定なら newvalley.it@gmail.com）
- * 任意: BUSINESS_MAIL_TO（営業部ページ /business/ からの届け先。未設定なら nv.business@newvalleyhp.com。会社のGmailにも同時に届く）
+ * 任意: BUSINESS_MAIL_TO（営業部ページ /business/ からの届け先。未設定なら nv.business@newvalleyhp.com）
  * 任意: MAIL_FROM（送信元。未設定なら noreply@newvalleyhp.com。Resend で newvalleyhp.com は認証済み）
  */
 export default async function handler(req, res) {
@@ -23,9 +23,9 @@ export default async function handler(req, res) {
 
   const isBusiness = dept === 'business';
   const mainTo = process.env.MAIL_TO || 'newvalley.it@gmail.com';
-  // 営業部ページからは営業部のアドレスと会社のGmailの両方に届ける（営業部アドレスの準備中も取りこぼさない）
+  // 営業部ページ（/business/）からは営業部のアドレスだけに届ける
   const toList = isBusiness
-    ? [...new Set([process.env.BUSINESS_MAIL_TO || 'nv.business@newvalleyhp.com', mainTo])]
+    ? [process.env.BUSINESS_MAIL_TO || 'nv.business@newvalleyhp.com']
     : [mainTo];
   const subject = isBusiness
     ? `【営業部へのお問い合わせ】${facility || ''} — ${name} 様`

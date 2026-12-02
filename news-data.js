@@ -14,6 +14,31 @@
 
 var NEWS_DATA = [
   {
+    id: 'jihatsu-houday-opening-2026-12',
+    date: '2026-12-02',
+    category: '採用情報',
+    title: '大和市の新しい児童発達支援・放課後等デイ（2027年2月オープン予定）のスタッフを募集しています',
+    excerpt: '2027年2月、大和市に児童発達支援と放課後等デイサービスを併設した事業所をオープンします。児童指導員の資格をお持ちの方を募集中です。運転免許がなくても応募できます。面接は12月から、入社は2月〜4月など後からでも大丈夫です。',
+    image: 'uploads/marchyamato.jpg',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">2027年2月、大和市に<strong>児童発達支援と放課後等デイサービスを併設した新しい事業所</strong>をオープンします。オープンに向けて、一緒に事業所をつくっていくスタッフを募集しています。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">募集の内容</p>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li>職種：児童指導員（正社員・短時間社員・パート）</li>
+        <li>応募資格：児童指導員任用資格・保育士・教員免許など</li>
+        <li><strong>運転免許はあれば尚可。なくても応募できます</strong></li>
+        <li>面接：12月から</li>
+        <li><strong>入社：2月・3月・4月など、後からの入社でも大丈夫です</strong></li>
+        <li>勤務地：大和市</li>
+      </ul>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">児童指導員の資格（任用資格）は、大学で学んだ分野（社会福祉・心理・教育・社会学など）や、子どもの福祉のお仕事の経験でも当てはまることがあります。<strong>「自分が当てはまるか分からない」という方も、お気軽にご応募ください。</strong>一度お話を伺ってご案内します。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">マーチ・びよんどなど、今ある事業所でも引き続き募集しています。</p>
+      <div style="text-align:center;margin:32px 0 0;">
+        <a href="recruit-march-part.dc.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#c86880;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #a5536a;">放課後等デイの求人を見る →</a>
+      </div>
+    `
+  },
+  {
     id: 'xmobile-store-close-2026-11',
     date: '2026-11-30',
     category: 'お知らせ',

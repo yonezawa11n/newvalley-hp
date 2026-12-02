@@ -3,6 +3,7 @@
  * POST /api/contact
  * 必要な環境変数: RESEND_API_KEY
  * 任意: MAIL_TO（届け先。未設定なら newvalley.it@gmail.com）
+ * 任意: BUSINESS_MAIL_TO（営業部ページ /business/ からの届け先。未設定なら nv.business@newvalleyhp.com。会社のGmailにも同時に届く）
  * 任意: MAIL_FROM（送信元。未設定なら noreply@newvalleyhp.com。Resend で newvalleyhp.com は認証済み）
  */
 export default async function handler(req, res) {
@@ -15,12 +16,20 @@ export default async function handler(req, res) {
   const RESEND_KEY = process.env.RESEND_API_KEY;
   if (!RESEND_KEY) return res.status(500).json({ error: 'RESEND_API_KEY が設定されていません' });
 
-  const { name, email, tel, facility, type, message } = req.body || {};
+  const { name, email, tel, facility, type, message, dept } = req.body || {};
   if (!name || !(email || tel) || !message) {
     return res.status(400).json({ error: '必須項目が不足しています' });
   }
 
-  const subject = `【NewValley お問い合わせ】${type || 'その他'} — ${name} 様`;
+  const isBusiness = dept === 'business';
+  const mainTo = process.env.MAIL_TO || 'newvalley.it@gmail.com';
+  // 営業部ページからは営業部のアドレスと会社のGmailの両方に届ける（営業部アドレスの準備中も取りこぼさない）
+  const toList = isBusiness
+    ? [...new Set([process.env.BUSINESS_MAIL_TO || 'nv.business@newvalleyhp.com', mainTo])]
+    : [mainTo];
+  const subject = isBusiness
+    ? `【営業部へのお問い合わせ】${facility || ''} — ${name} 様`
+    : `【NewValley お問い合わせ】${type || 'その他'} — ${name} 様`;
   const html = `
 <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;">
   <h2 style="color:#43332a;border-bottom:2px solid #ece4d4;padding-bottom:12px;">お問い合わせが届きました</h2>
@@ -44,7 +53,7 @@ export default async function handler(req, res) {
     },
     body: JSON.stringify({
       from: process.env.MAIL_FROM || 'NewValley お問い合わせ <noreply@newvalleyhp.com>',
-      to: [process.env.MAIL_TO || 'newvalley.it@gmail.com'],
+      to: toList,
       ...(email ? { reply_to: email } : {}),
       subject,
       html,

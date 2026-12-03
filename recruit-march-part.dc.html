@@ -251,6 +251,50 @@ body{margin:0;background:#fdf8f1}
  .way .top{grid-template-columns:90px 1fr}.way img{width:90px;height:100px}
 }
 @media(prefers-reduced-motion:reduce){.rp .btn{transition:none}}
+/* お給料チェック */
+#sim-box{scroll-margin-top:84px}
+.sim{margin-top:56px;background:linear-gradient(135deg,#fff3e6,#fde9ec);border-radius:32px;padding:34px 20px}
+.sim .ttl{margin-bottom:18px}
+.sm-card{max-width:720px;margin:0 auto;background:#fff;border-radius:26px;padding:28px 26px;box-shadow:0 10px 30px #e7b9a133;scroll-margin-top:90px}
+.sm-start{text-align:center}
+.sm-eye{display:inline-block;margin:0 0 6px;background:#fdeef0;color:#d85763;font:900 13px 'Zen Maru Gothic',sans-serif;padding:4px 14px;border-radius:999px}
+.sm-card h3{font-size:clamp(20px,2.6vw,25px);margin:4px 0 10px;line-height:1.5}
+.sm-pts{list-style:none;padding:0;margin:14px 0 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sm-pts li{background:#f1f7ea;color:#4d9447;border-radius:999px;padding:4px 14px;font:700 13px 'Zen Maru Gothic',sans-serif}
+.sm-prog{height:8px;background:#f5e8dc;border-radius:99px;overflow:hidden}
+.sm-prog span{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--orange));border-radius:99px;transition:width .3s}
+.sm-step{margin:12px 0 0;font:900 14px 'Zen Maru Gothic',sans-serif;color:var(--coral)}
+.sm-sub{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
+.sm-opts{display:grid;gap:10px}
+.sm-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm-opt{display:block;width:100%;text-align:left;cursor:pointer;background:#fffaf4;border:2px solid #f1e0cf;border-radius:16px;padding:13px 16px;font:inherit;color:inherit;min-height:52px}
+.sm-opt b{display:block;font:700 15px/1.5 'Zen Maru Gothic',sans-serif}
+.sm-opt small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.6}
+.sm-opt:hover{border-color:#f2b5a4}
+.sm-opt[aria-pressed="true"]{border-color:var(--coral);background:#fff0ee;box-shadow:0 0 0 3px #ec6a6a22}
+.sm-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.sm-back{background:none;border:0;cursor:pointer;font:700 14px 'Zen Maru Gothic',sans-serif;color:var(--sub);min-height:44px}
+.rp .btn.btn-s{min-height:46px;font-size:15px}
+.rp .btn[disabled]{opacity:.4;pointer-events:none}
+.sm-role{color:#d85763}
+.sm-rnote{margin:0 0 16px;font-size:14px}
+.sm-pay{background:#fff6ec;border-radius:20px;padding:18px 20px}
+.sm-pay .k{margin:0;font:700 14px 'Zen Maru Gothic',sans-serif;color:#b07a52}
+.sm-pay .v{margin:2px 0 8px;font:900 clamp(24px,4vw,32px)/1.35 'Zen Maru Gothic',sans-serif;color:var(--coral)}
+.sm-pay ul,.sm-notes{margin:0;padding-left:1.2em;font-size:13.5px;line-height:1.8}
+.sm-notes{margin-top:12px;color:#5b4a42}
+.sm-other{display:flex;align-items:center;gap:6px;margin-top:10px;font:700 14px 'Zen Maru Gothic',sans-serif;color:#4d9447}
+.sm-start-msg{margin:14px 0 0;font:700 14.5px 'Zen Maru Gothic',sans-serif;color:#4d9447}
+.sm-cta{margin-top:20px;border-top:2px dashed #f1e0cf;padding-top:18px;display:grid;gap:10px;text-align:center}
+.sm-cta-t{margin:0 0 4px;font:900 16px 'Zen Maru Gothic',sans-serif}
+.sm-tel{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid #e8cdb8;border-radius:999px;text-decoration:none;font:900 18px 'Zen Maru Gothic',sans-serif}
+.sm-entry{justify-self:center;display:inline-flex;align-items:center;gap:6px;font:700 14px 'Zen Maru Gothic',sans-serif;min-height:40px}
+.sm-tools{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.sm-tools button{background:none;border:0;cursor:pointer;font:700 13px 'Zen Maru Gothic',sans-serif;color:var(--sub);text-decoration:underline;min-height:40px}
+.sm-fine{margin:10px 0 0;font-size:12px;color:var(--sub);line-height:1.7}
+.sim-link{display:flex;justify-content:center;margin-top:18px}
+@media(min-width:601px){.pc{display:inline}}@media(max-width:600px){.pc{display:none}.sm-opts.two{grid-template-columns:1fr}.sm-card{padding:22px 16px}.sm-tel{font-size:16px}.sim{padding:28px 12px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.sm-prog span{transition:none}}
 </style>
 </helmet>
 <div style="background:#fdf8f1;font-family:'Noto Sans JP',sans-serif;">
@@ -263,7 +307,7 @@ body{margin:0;background:#fdf8f1}
   <h1>子どもたちの<br><em>「できた！」</em>を、<br>一緒に<br>増やしませんか。</h1>
   <p class="lead">児童指導員・指導員 募集中｜大和市・町田市</p>
   <ul class="chips"><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>資格・経験を<br>活かせる</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>ブランク<br>歓迎</li><li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>入社時期<br>相談OK</li></ul>
-  <div class="acts"><a class="btn" href="#contact">まずは見学・相談する <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a><a class="lnk" href="#youkou">募集要項を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a></div>
+  <div class="acts"><a class="btn" href="#contact">まずは見学・相談する <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a><a class="lnk" href="#sim">お給料をチェック</a><a class="lnk" href="#youkou">募集要項を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a></div>
  </div>
  <div class="ph"><img src="uploads/yamato-march/work6.jpg" alt="マーチ大和校のスタッフ"></div>
 </div>
@@ -286,6 +330,11 @@ body{margin:0;background:#fdf8f1}
   <div class="way o"><div class="top"><img src="uploads/march-machida/katsuyama.jpg" alt="パートのスタッフ"><div><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .1 5.5 2.6 5.5 5.7"/></svg>パート</h3><div class="pay">時給 1,226円〜1,500円</div></div></div>
    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>午後からの短時間・残業なし</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>家庭やWワークと両立しやすい</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>ブランクからの復帰も安心</span></li></ul>
    <a class="btn sm or" href="#yk-part">募集内容を見る <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></a></div>
+ </div>
+
+ <div class="sim" id="sim">
+  <div class="ttl"><h2>お給料チェック</h2><p>いくつかの質問に答えると、お給料の目安がわかります。</p></div>
+  <div id="sim-box"></div>
  </div>
 
  <div class="consult">
@@ -398,5 +447,6 @@ body{margin:0;background:#fdf8f1}
   <dc-import name="Footer" hint-size="100%,260px"></dc-import>
 </div>
 </x-dc>
+<script src="./recruit-sim.js" defer></script>
 </body>
 </html>

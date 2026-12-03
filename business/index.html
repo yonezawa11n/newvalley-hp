@@ -20,9 +20,26 @@
 </head>
 <body>
 <main>
+<section class="kv">
+  <img class="kv-img" src="/business/img/p_xmobile_work6.webp" alt="NewValley 営業部のメンバー" fetchpriority="high">
+  <div class="in">
+    <p class="en k">NewValley Business Division</p>
+    <h1><span>現場の「困った」を、</span><span>現場から解く。</span></h1>
+    <p class="sub">福祉・介護の事業所さまへ。アプリ、ホームページ、スマホ、研修を、ひとつの窓口で。</p>
+  </div>
+  <span class="scroll en">Scroll</span>
+</section>
+
+<section class="trust"><div class="in">
+  <div class="rv"><span class="en">App</span><b>訪問介護の現場で<br>毎日使われています</b><small>当社の訪問介護クラージュで毎日使用中の Y ONE</small></div>
+  <div class="rv"><span class="en">Case</span><b>他の事業所さまでも<br>導入されています</b><small>訪問介護まごのて厚木さま（厚木市）</small></div>
+  <div class="rv"><span class="en">Repair</span><b>総務省<br>登録修理業者</b><small>画面割れは最短20分・データはそのまま</small></div>
+  <div class="rv"><span class="en">Training</span><b>埼玉県指定の<br>研修を実施</b><small>強度行動障害支援者養成研修。修了証は全国で有効</small></div>
+</div></section>
+
 <section class="mf"><div class="in">
-  <p class="en k">NewValley Business Division</p>
-  <h1 class="rv"><span>現場の「困った」を、</span><span>現場から解く。</span></h1>
+  <p class="en k">Message</p>
+  <h2 class="mf-h rv">自分たちが困ったことを、<br>自分たちで解決してきました。</h2>
   <div class="copy rv">
     <p>私たちは、神奈川県大和市で訪問介護や放課後等デイサービスを運営する、福祉の会社です。</p>
     <p>シフト調整に追われる月末。出しても応募が来ない求人。毎月かかるスマホの料金。研修のために空けられない現場。</p>
@@ -30,10 +47,10 @@
     <p>その方法を、同じ福祉の仲間へ届けるために。2026年12月、ITデザイン・DX・モバイルをひとつにして、営業部が生まれました。</p>
     <p class="last">事業所の毎日を、もっと軽く。<br>支援に向かう時間を、もっと長く。</p>
   </div>
-</div><span class="scroll en">Scroll</span></section>
+</div></section>
 
 <section class="strip" aria-hidden="true"><div class="track">
-<img src="/business/img/k_hero.webp" alt="" loading="lazy"><img src="/business/img/xm2.webp" alt="" loading="lazy"><img src="/business/img/hp-pc.webp" alt="" loading="lazy"><img src="/business/img/k_kyodo.webp" alt="" loading="lazy"><img src="/business/img/lp-pc.webp" alt="" loading="lazy"><img src="/business/img/xm3.webp" alt="" loading="lazy"><img src="/business/img/k_skill.webp" alt="" loading="lazy"><img src="/business/img/k_hero.webp" alt="" loading="lazy"><img src="/business/img/xm2.webp" alt="" loading="lazy"><img src="/business/img/hp-pc.webp" alt="" loading="lazy"><img src="/business/img/k_kyodo.webp" alt="" loading="lazy"><img src="/business/img/lp-pc.webp" alt="" loading="lazy"><img src="/business/img/xm3.webp" alt="" loading="lazy"><img src="/business/img/k_skill.webp" alt="" loading="lazy">
+<img src="/business/img/p_uploads_company-group.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work5.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work2.webp" alt="" loading="lazy"><img src="/business/img/p_courage_work2.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work3.webp" alt="" loading="lazy"><img src="/business/img/p_uploads_staff_group.webp" alt="" loading="lazy"><img src="/business/img/k_kyodo.webp" alt="" loading="lazy"><img src="/business/img/hp-pc.webp" alt="" loading="lazy"><img src="/business/img/p_uploads_company-group.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work5.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work2.webp" alt="" loading="lazy"><img src="/business/img/p_courage_work2.webp" alt="" loading="lazy"><img src="/business/img/p_xmobile_work3.webp" alt="" loading="lazy"><img src="/business/img/p_uploads_staff_group.webp" alt="" loading="lazy"><img src="/business/img/k_kyodo.webp" alt="" loading="lazy"><img src="/business/img/hp-pc.webp" alt="" loading="lazy">
 </div></section>
 
 <section class="news"><div class="in">
@@ -55,7 +72,7 @@
 </div></section>
 
 <section class="about"><div class="in">
-  <div class="rv"><img src="/business/img/xm2.webp" alt="NewValley 営業部の相談スペース" loading="lazy"></div>
+  <div class="rv"><img src="/business/img/p_xmobile_work5.webp" alt="研修・説明会のようす" loading="lazy"></div>
   <div class="rv">
     <p class="lbl en">Who we are</p>
     <h2 class="h2">売るためではなく、<br>使ってきたものを届ける。</h2>
@@ -77,8 +94,8 @@
     var ul=document.getElementById('biz-news'); if(!window.NEWS_DATA) return;
     NEWS_DATA.filter(function(n){return ids.indexOf(n.id)>-1;}).slice(0,4).forEach(function(n){
       var li=document.createElement('li');
-      li.innerHTML='<a href="/news-detail.dc.html?id='+encodeURIComponent(n.id)+'"><time>'+n.date.replace(/-/g,'.')+'</time><span></span><span class="arr">→</span></a>';
-      li.querySelector('span').textContent=n.title; ul.appendChild(li);
+      li.innerHTML='<a href="/news-detail.dc.html?id='+encodeURIComponent(n.id)+'"><time>'+n.date.replace(/-/g,'.')+'</time><span><span class="tt"></span></span><span class="arr">→</span></a>';
+      li.querySelector('.tt').textContent=n.title; ul.appendChild(li);
     });
   };
   document.body.appendChild(s);

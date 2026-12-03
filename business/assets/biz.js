@@ -28,7 +28,7 @@
     '<div class="top"><a class="logo" href="/business/"><img src="/assets/newvalley-logo.png" alt="NewValley" width="34" height="34"><span style="color:#fff"><b>NewValley 営業部</b></span></a>' +
     '<button class="close" type="button">CLOSE ×</button></div>' +
     '<div class="body"><ol>' +
-    PAGES.map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + '<small>' + p[2] + '</small></a></li>'; }).join('') +
+    PAGES.map(function (p) { return '<li><a href="' + p[0] + '"><span class="tx">' + p[1] + '</span><small>' + p[2] + '</small></a></li>'; }).join('') +
     '</ol><div class="side"><p>お電話でのご相談（NewValley 営業部）</p>' +
     '<a class="tel" href="tel:' + TEL.replace(/-/g, '') + '">' + TEL + '</a>' +
     '<div class="sub">メール：nv.business@newvalleyhp.com</div>' +

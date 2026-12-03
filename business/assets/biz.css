@@ -1,0 +1,239 @@
+/* NewValley 営業部：モノトーン基調＋ロゴの黄緑をアクセントに */
+:root{ --k:#111; --k2:#2a2a2a; --w:#fff; --g1:#f4f4f2; --g2:#e6e6e2; --mute:#6b6b6b; --acc:#E0E879; --dg:#2E4220; }
+*{ box-sizing:border-box; min-width:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:72px; }
+body{ margin:0; font:16px/1.9 "Noto Sans JP",sans-serif; color:var(--k); background:var(--w); overflow-x:clip; letter-spacing:.02em; }
+img{ max-width:100%; height:auto; display:block; }
+a{ color:inherit; }
+h1,h2,h3{ margin:0; line-height:1.4; font-weight:700; }
+.en{ font-family:"Montserrat",sans-serif; letter-spacing:.14em; font-weight:600; text-transform:uppercase; }
+.in{ max-width:1160px; margin:0 auto; padding:0 24px; }
+section{ padding:110px 0; }
+.lbl{ font-size:12px; color:var(--mute); margin:0 0 14px; display:flex; align-items:center; gap:12px; }
+.lbl::before{ content:""; width:28px; height:1px; background:currentColor; }
+.h2{ font-size:clamp(26px,4vw,40px); margin-bottom:22px; }
+.lead{ max-width:760px; color:var(--k2); margin:0 0 40px; }
+
+/* header */
+.hd{ position:fixed; inset:0 0 auto; z-index:60; height:72px; display:flex; align-items:center; transition:background .3s, color .3s; color:#fff; }
+.hd.solid{ background:rgba(255,255,255,.96); color:var(--k); border-bottom:1px solid var(--g2); }
+.hd .in{ width:100%; max-width:none; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.logo{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+.logo img{ height:34px; width:auto; background:#fff; border-radius:6px; padding:3px; }
+.logo span{ font-size:12px; line-height:1.3; }
+.logo b{ display:block; font-size:15px; }
+.hd .r{ display:flex; align-items:center; gap:10px; }
+.cta{ display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 22px; background:var(--acc); color:var(--k); text-decoration:none; font-weight:700; font-size:14px; }
+.menu-btn{ min-height:44px; min-width:44px; padding:0 14px; background:none; border:1px solid currentColor; color:inherit; font:600 12px "Montserrat",sans-serif; letter-spacing:.16em; cursor:pointer; display:inline-flex; align-items:center; gap:10px; }
+.menu-btn i{ width:18px; height:8px; border-top:1.5px solid currentColor; border-bottom:1.5px solid currentColor; }
+
+/* full screen menu */
+.nav{ position:fixed; inset:0; z-index:70; background:var(--k); color:#fff; display:flex; flex-direction:column; opacity:0; visibility:hidden; transition:opacity .35s, visibility .35s; overflow-y:auto; }
+.nav.open{ opacity:1; visibility:visible; }
+.nav .top{ height:72px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; flex:none; }
+.nav .close{ min-height:44px; padding:0 14px; background:none; border:1px solid #fff; color:#fff; font:600 12px "Montserrat",sans-serif; letter-spacing:.16em; cursor:pointer; }
+.nav .body{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:48px; max-width:1160px; width:100%; margin:0 auto; padding:40px 24px 60px; align-content:center; }
+.nav ol{ list-style:none; margin:0; padding:0; counter-reset:n; }
+.nav li a{ display:flex; align-items:baseline; gap:18px; text-decoration:none; padding:14px 0; border-bottom:1px solid #333; font-size:clamp(18px,2.4vw,24px); font-weight:700; transition:color .2s, padding .2s; }
+.nav li a::before{ counter-increment:n; content:"0" counter(n); font:600 12px "Montserrat",sans-serif; color:var(--acc); letter-spacing:.1em; }
+.nav li a small{ font:600 11px "Montserrat",sans-serif; letter-spacing:.16em; color:#888; margin-left:auto; }
+.nav li a:hover{ color:var(--acc); padding-left:8px; }
+.nav .side p{ color:#bbb; font-size:14px; margin:0 0 20px; }
+.nav .side .tel{ font:600 clamp(26px,3.4vw,36px) "Montserrat",sans-serif; letter-spacing:.04em; text-decoration:none; display:block; margin-bottom:6px; }
+.nav .side .sub{ font-size:13px; color:#888; }
+.nav .side .cta{ margin-top:28px; }
+.nav .side .links{ margin-top:36px; font-size:13px; display:flex; gap:18px; flex-wrap:wrap; }
+.nav .side .links a{ color:#bbb; }
+
+/* top hero (manifesto) */
+.mf{ background:var(--k); color:#fff; padding:170px 0 120px; position:relative; overflow:hidden; }
+.mf .en.k{ font-size:12px; color:var(--acc); margin:0 0 34px; }
+.mf h1{ font-size:clamp(30px,7.6vw,92px); line-height:1.22; letter-spacing:.02em; margin-bottom:56px; }
+.mf h1 span{ display:block; }
+.mf .copy{ max-width:620px; margin-left:auto; color:#d6d6d6; font-size:15px; line-height:2.3; }
+.mf .copy p{ margin:0 0 26px; }
+.mf .copy .last{ color:#fff; font-size:clamp(18px,2.2vw,22px); font-weight:700; line-height:1.9; margin-top:40px; }
+.mf .scroll{ position:absolute; left:24px; bottom:36px; font-size:11px; color:#888; writing-mode:vertical-rl; display:flex; align-items:center; gap:10px; }
+.mf .scroll::after{ content:""; width:1px; height:60px; background:linear-gradient(#888 50%, transparent 50%); background-size:1px 120px; animation:sc 2s linear infinite; }
+@keyframes sc{ from{ background-position:0 -60px } to{ background-position:0 60px } }
+
+/* image strip */
+.strip{ padding:0; background:var(--k); overflow:hidden; }
+.strip .track{ display:flex; gap:12px; width:max-content; animation:flow 60s linear infinite; padding-bottom:12px; }
+.strip img{ height:clamp(180px,26vw,320px); width:auto; aspect-ratio:3/2; object-fit:cover; }
+@keyframes flow{ to{ transform:translateX(-50%); } }
+
+/* news */
+.news{ padding:90px 0; }
+.news .in{ display:grid; grid-template-columns:260px 1fr; gap:40px; }
+.news ul{ list-style:none; margin:0; padding:0; border-top:1px solid var(--k); }
+.news li a{ display:grid; grid-template-columns:120px 1fr 24px; gap:20px; padding:22px 0; border-bottom:1px solid var(--g2); text-decoration:none; align-items:center; transition:background .2s; }
+.news li a:hover{ background:var(--g1); }
+.news time{ font:500 13px "Montserrat",sans-serif; color:var(--mute); letter-spacing:.08em; }
+.news .arr{ font-family:"Montserrat"; }
+.news .more{ display:inline-block; margin-top:18px; font-size:13px; }
+
+/* tiles */
+.tiles{ background:var(--g1); }
+.tg{ display:grid; grid-template-columns:repeat(6,1fr); gap:20px; }
+.tile{ position:relative; display:block; text-decoration:none; color:#fff; overflow:hidden; background:var(--k); grid-column:span 3; aspect-ratio:16/10; }
+.tile.s{ grid-column:span 2; aspect-ratio:4/3; }
+.tile img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.62; transition:transform .6s, opacity .3s; }
+.tile:hover img{ transform:scale(1.05); opacity:.5; }
+.tile .t{ position:absolute; inset:auto 0 0; padding:26px 28px; background:linear-gradient(transparent, rgba(0,0,0,.65)); }
+.tile .t .en{ font-size:11px; color:var(--acc); display:block; margin-bottom:6px; }
+.tile .t b{ font-size:clamp(18px,2.2vw,24px); display:block; line-height:1.45; }
+.tile .t small{ display:block; font-size:13px; color:#ddd; margin-top:4px; }
+.tile .go{ position:absolute; right:22px; top:22px; width:44px; height:44px; border:1px solid #fff; display:grid; place-items:center; font-family:"Montserrat"; transition:background .2s, color .2s; }
+.tile:hover .go{ background:#fff; color:var(--k); }
+.tile.plain{ background:var(--k); }
+.tile.acc{ background:var(--acc); color:var(--k); }
+.tile.acc .t{ background:none; } .tile.acc .t .en{ color:var(--k); } .tile.acc .t small{ color:var(--k2); } .tile.acc .go{ border-color:var(--k); }
+.tile.acc:hover .go{ background:var(--k); color:var(--acc); }
+
+/* about strip (top) */
+.about .in{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.about img{ width:100%; aspect-ratio:4/3; object-fit:cover; }
+.facts{ display:grid; grid-template-columns:1fr 1fr; gap:0; margin-top:30px; border-top:1px solid var(--k); }
+.facts div{ padding:18px 0; border-bottom:1px solid var(--g2); }
+.facts div:nth-child(odd){ padding-right:16px; }
+.facts b{ display:block; font-size:20px; }
+.facts span{ font-size:13px; color:var(--mute); }
+
+/* sub page hero */
+.ph{ background:var(--k); color:#fff; padding:150px 0 0; }
+.ph .en.k{ font-size:12px; color:var(--acc); margin:0 0 18px; }
+.ph h1{ font-size:clamp(32px,5.6vw,64px); line-height:1.3; margin-bottom:24px; }
+.ph p{ color:#d6d6d6; max-width:720px; margin:0 0 56px; }
+.ph .img{ height:clamp(220px,34vw,440px); overflow:hidden; }
+.ph .img img{ width:100%; height:100%; object-fit:cover; }
+.crumb{ font-size:12px; color:#999; margin:0 0 40px; }
+.crumb a{ color:#ccc; text-decoration:none; }
+
+/* content blocks */
+.pt{ display:grid; grid-template-columns:repeat(2,1fr); gap:0; border-top:1px solid var(--k); }
+.pt > div{ padding:30px 30px 30px 0; border-bottom:1px solid var(--g2); }
+.pt > div:nth-child(even){ padding:30px 0 30px 30px; border-left:1px solid var(--g2); }
+.pt .q{ font-size:13px; color:var(--mute); margin:0 0 6px; }
+.pt .q::before{ content:"困りごと　"; font-weight:700; color:var(--k); }
+.pt h3{ font-size:19px; margin-bottom:8px; }
+.pt p{ margin:0; font-size:14.5px; color:var(--k2); }
+.num3{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.num3 > div{ border-top:2px solid var(--k); padding-top:22px; }
+.num3 .n{ font:600 13px "Montserrat",sans-serif; letter-spacing:.14em; color:var(--mute); }
+.num3 h3{ font-size:20px; margin:6px 0 12px; }
+.num3 ul{ margin:0; padding-left:1.2em; font-size:14.5px; color:var(--k2); }
+.num3 img{ width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:16px; }
+.feat6{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--k); }
+.feat6 div{ padding:22px 20px 22px 0; border-bottom:1px solid var(--g2); }
+.feat6 b{ display:block; font-size:16px; }
+.feat6 span{ font-size:14px; color:var(--mute); }
+.case{ background:var(--k); color:#fff; padding:44px 48px; display:grid; grid-template-columns:auto 1fr; gap:36px; align-items:center; margin-top:56px; }
+.case .en{ font-size:11px; color:var(--acc); }
+.case .big{ font-size:clamp(20px,2.6vw,28px); font-weight:700; line-height:1.5; }
+.case s{ color:#999; font-weight:400; }
+.case p{ margin:6px 0 0; color:#ccc; font-size:14px; }
+.split{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.split.r > :first-child{ order:2; }
+.phone{ border:8px solid #111; border-radius:32px; overflow:hidden; max-width:280px; margin:0 auto; box-shadow:0 30px 60px rgba(0,0,0,.18); }
+.shots{ display:grid; grid-template-columns:1fr 1fr 160px; gap:20px; align-items:end; }
+.shots .cap{ font-size:12px; color:var(--mute); margin-top:8px; }
+.shots .frame{ border:1px solid var(--g2); box-shadow:0 14px 30px rgba(0,0,0,.08); }
+.shots .m{ border:5px solid #111; border-radius:18px; overflow:hidden; }
+.note{ font-size:13px; color:var(--mute); margin-top:24px; }
+.gray{ background:var(--g1); }
+.btn-line{ display:inline-flex; align-items:center; gap:14px; min-height:52px; padding:0 28px; border:1px solid var(--k); text-decoration:none; font-weight:700; font-size:15px; transition:background .2s, color .2s; }
+.btn-line:hover{ background:var(--k); color:#fff; }
+.btn-line::after{ content:"→"; font-family:"Montserrat"; }
+
+/* next / cta band */
+.next{ padding:0; }
+.next .in{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; max-width:none; padding:0; }
+.next a{ display:block; padding:44px 36px; text-decoration:none; border-right:1px solid var(--g2); border-top:1px solid var(--g2); transition:background .2s; }
+.next a:hover{ background:var(--g1); }
+.next .en{ font-size:11px; color:var(--mute); display:block; }
+.next b{ font-size:18px; }
+.band{ background:var(--acc); padding:90px 0; }
+.band .in{ display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; }
+.band .en{ font-size:12px; }
+.band h2{ font-size:clamp(26px,4vw,42px); margin:10px 0 8px; }
+.band p{ margin:0; }
+.band .act{ display:flex; flex-direction:column; gap:12px; }
+.band .tel{ font:600 clamp(24px,3vw,32px) "Montserrat",sans-serif; text-decoration:none; letter-spacing:.04em; }
+.band .dark{ display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0 34px; background:var(--k); color:#fff; text-decoration:none; font-weight:700; }
+
+/* contact page */
+.flow{ display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--k); counter-reset:f; }
+.flow div{ padding:26px 24px 26px 0; border-bottom:1px solid var(--g2); }
+.flow div::before{ counter-increment:f; content:"STEP 0" counter(f); display:block; font:600 12px "Montserrat",sans-serif; letter-spacing:.14em; color:var(--mute); margin-bottom:6px; }
+.flow b{ display:block; font-size:17px; }
+.flow span{ font-size:14px; color:var(--k2); }
+.ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.way{ border:1px solid var(--k); padding:28px; text-decoration:none; display:block; transition:background .2s, color .2s; }
+.way:hover{ background:var(--k); color:#fff; }
+.way .en{ font-size:11px; color:var(--mute); }
+.way b{ display:block; font-size:20px; margin:6px 0; overflow-wrap:anywhere; }
+.way span{ font-size:13px; }
+.pdf{ display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; background:var(--k); color:#fff; padding:32px 40px; margin-top:48px; }
+.pdf b{ font-size:18px; } .pdf p{ margin:4px 0 0; color:#bbb; font-size:14px; }
+.pdf a{ background:var(--acc); color:var(--k); }
+form{ max-width:760px; margin:0 auto; }
+form .f{ margin-bottom:26px; }
+form label.l{ display:block; font-weight:700; font-size:14px; margin-bottom:8px; } .req{ color:#c0504d; font-size:12px; margin-left:6px; }
+form input[type=text],form input[type=tel],form input[type=email],form textarea{ width:100%; font:inherit; font-size:16px; padding:14px 16px; border:1px solid #bdbdbd; border-radius:0; background:#fff; color:var(--k); }
+form input:focus,form textarea:focus{ outline:none; border-color:var(--k); box-shadow:0 0 0 1px var(--k); }
+form textarea{ min-height:160px; }
+.opts{ display:flex; flex-wrap:wrap; gap:10px; }
+.opts label{ display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid #bdbdbd; font-size:14px; cursor:pointer; }
+.opts label:has(input:checked){ border-color:var(--k); background:var(--k); color:#fff; }
+.hint{ font-size:12px; color:var(--mute); margin-top:6px; }
+form button{ width:100%; min-height:60px; font:700 17px "Noto Sans JP"; background:var(--k); color:#fff; border:0; cursor:pointer; }
+form button:disabled{ opacity:.6; }
+.msg{ display:none; margin-top:14px; font-size:14px; color:#c0504d; }
+.ok{ display:none; text-align:center; padding:50px 20px; border:1px solid var(--k); max-width:760px; margin:0 auto; }
+
+/* footer */
+.ft{ background:var(--k); color:#aaa; font-size:13px; padding:60px 0 40px; }
+.ft .in{ display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; }
+.ft b{ color:#fff; font-size:15px; display:block; margin-bottom:6px; }
+.ft nav{ display:flex; gap:22px; flex-wrap:wrap; }
+.ft a{ color:#ddd; text-decoration:none; }
+.ft small{ display:block; width:100%; margin-top:30px; color:#666; font-family:"Montserrat"; letter-spacing:.08em; }
+
+/* reveal */
+.rv{ opacity:0; transform:translateY(24px); transition:opacity .9s, transform .9s; }
+.rv.on{ opacity:1; transform:none; }
+:focus-visible{ outline:2px solid var(--acc); outline-offset:3px; }
+
+@media (max-width:900px){
+  section{ padding:80px 0; }
+  .nav .body{ grid-template-columns:1fr; align-content:start; gap:36px; }
+  .news .in,.about .in,.split{ grid-template-columns:1fr; gap:28px; }
+  .split.r > :first-child{ order:0; }
+  .tile,.tile.s{ grid-column:span 6; aspect-ratio:16/9; }
+  .num3,.ways,.next .in{ grid-template-columns:1fr; }
+  .feat6,.flow{ grid-template-columns:1fr 1fr; }
+  .band .in{ grid-template-columns:1fr; }
+  .case{ grid-template-columns:1fr; padding:32px 26px; gap:14px; }
+  .shots{ grid-template-columns:1fr 1fr; } .shots > :last-child{ display:none; }
+}
+@media (max-width:600px){
+  .in{ padding:0 16px; }
+  .hd .logo span{ display:none; }
+  .hd .cta{ display:none; }
+  .mf{ padding:130px 0 90px; }
+  .mf .scroll{ display:none; }
+  .news li a{ grid-template-columns:1fr 20px; gap:4px 12px; }
+  .news time{ grid-column:1 / -1; }
+  .pt{ grid-template-columns:1fr; }
+  .pt > div, .pt > div:nth-child(even){ padding:24px 0; border-left:0; }
+  .feat6,.flow{ grid-template-columns:1fr; }
+  .shots{ grid-template-columns:1fr; } .shots > :nth-child(2){ display:none; }
+  .tile .t{ padding:20px; }
+  .pdf{ padding:26px 22px; }
+}
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  .strip .track,.mf .scroll::after{ animation:none; }
+  .rv{ opacity:1; transform:none; transition:none; }
+}

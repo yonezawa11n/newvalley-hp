@@ -14,6 +14,29 @@
 
 var NEWS_DATA = [
   {
+    id: 'eigyobu-start-2026-12',
+    date: '2026-12-03',
+    category: 'お知らせ',
+    title: 'ITデザイン事業・DX・モバイル事業をひとつにして「営業部」がスタートしました',
+    excerpt: '2026年12月1日、ITデザイン事業・DX推進・モバイル事業（エックスモバイル）をひとつにして「営業部」がスタートしました。業務アプリ、ホームページ制作、スマホの見直し、職員研修のご相談を、ひとつの窓口で受け付けます。',
+    image: 'uploads/ITdesign.png',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">2026年12月1日、これまで別々に動いていた<strong>ITデザイン事業・DX推進・モバイル事業（エックスモバイル）</strong>をひとつにして、<strong>「営業部」</strong>がスタートしました。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">私たちは、訪問介護や放課後等デイサービスを運営する福祉の会社です。自分たちの現場で困って、解決してきた方法を、ほかの事業所さまにもお届けします。これからは、次のご相談をひとつの窓口で受け付けます。</p>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li>障害福祉の業務アプリ（訪問介護アプリ Y ONE など）</li>
+        <li>ホームページ・採用ページの制作</li>
+        <li>スマホ・回線の見直しや修理（エックスモバイル正規代理店）</li>
+        <li>職員研修（LIFUL College）</li>
+      </ul>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">エックスモバイル大和桜ヶ丘駅前店の店舗運営は、11月30日で終了しました。モバイル事業は営業部の中で、法人のお客さま・福祉施設さま・福祉サービスの利用者さまを中心に続けていきます。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">「気になるところだけ」のご相談も大歓迎です。お気軽にご連絡ください。</p>
+      <div style="text-align:center;margin:32px 0 0;">
+        <a href="business/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#3a6b30;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #2b5124;">営業部のページを見る →</a>
+      </div>
+    `
+  },
+  {
     id: 'jihatsu-houday-opening-2026-12',
     date: '2026-12-02',
     category: '採用情報',

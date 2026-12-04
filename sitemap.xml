@@ -77,5 +77,6 @@
   <url><loc>https://newvalleyhp.com/business/web/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://newvalleyhp.com/business/mobile/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://newvalleyhp.com/business/training/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://newvalleyhp.com/business/staff/</loc></url>
   <url><loc>https://newvalleyhp.com/business/contact/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

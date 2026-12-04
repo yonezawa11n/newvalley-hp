@@ -26,6 +26,7 @@
 .sf .av img{ width:100%; height:100%; object-fit:cover; }
 .sf .role{ font-size:12px; color:var(--grn); font-weight:700; margin:0 0 4px; min-height:1em; }
 .sf h2{ font-size:24px; margin:0; }
+.sf .kana .en{ display:block; font-size:11px; color:var(--grn); margin-top:2px; }
 .sf .kana{ font-size:12px; color:var(--mute); margin:2px 0 20px; letter-spacing:.08em; }
 .sf dl{ margin:0; border-top:1px solid var(--g2); }
 .sf dl div{ display:grid; grid-template-columns:6.5em 1fr; gap:10px; padding:12px 0; border-bottom:1px solid var(--g2); font-size:14px; }
@@ -50,16 +51,16 @@
 <script>
 /* スタッフ情報：内容が決まったらここを書き換える（空欄は「準備中」と表示） */
 var STAFF = [
-  { name:'米沢 直幸', kana:'', role:'', photo:'', from:'', before:'', good:'', like:'', msg:'' },
-  { name:'清水 七海', kana:'', role:'', photo:'', from:'', before:'', good:'', like:'', msg:'' },
-  { name:'新谷 邦彦', kana:'', role:'', photo:'', from:'', before:'', good:'', like:'', msg:'' }
+  { name:'米沢 直幸', kana:'よねざわ なおゆき', en:'Naoyuki Yonezawa', role:'', photo:'/business/img/staff/yonezawa.webp', from:'', before:'', good:'', like:'', msg:'' },
+  { name:'清水 七海', kana:'', en:'', role:'', photo:'/business/img/staff/shimizu.webp', from:'', before:'', good:'', like:'', msg:'' },
+  { name:'新谷 邦彦', kana:'', en:'', role:'', photo:'/business/img/staff/shintani.webp', from:'', before:'', good:'', like:'', msg:'' }
 ];
 (function(){
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var rows=[['from','出身'],['before','前職'],['good','得意なこと'],['like','好きなこと']];
   document.getElementById('staff').innerHTML=STAFF.map(function(s){
-    return '<article class="sf rv"><div class="av">'+(s.photo?'<img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'">':esc(s.name.charAt(0)))+'</div>'+
-      '<p class="role">'+esc(s.role)+'</p><h2>'+esc(s.name)+'</h2><p class="kana">'+esc(s.kana)+'</p><dl>'+
+    return '<article class="sf rv"><div class="av">'+'<span>'+esc(s.name.charAt(0))+'</span>'+(s.photo?'<img src="'+esc(s.photo)+'" alt="'+esc(s.name)+'" onload="this.previousSibling.remove()" onerror="this.remove()">':'')+'</div>'+
+      '<p class="role">'+esc(s.role)+'</p><h2>'+esc(s.name)+'</h2><p class="kana">'+esc(s.kana)+(s.en?'<span class="en">'+esc(s.en)+'</span>':'')+'</p><dl>'+
       rows.map(function(r){return '<div><dt>'+r[1]+'</dt><dd'+(s[r[0]]?'':' class="tbd"')+'>'+(s[r[0]]?esc(s[r[0]]):'準備中')+'</dd></div>';}).join('')+
       '</dl>'+(s.msg?'<p class="msg">'+esc(s.msg)+'</p>':'')+'</article>';
   }).join('');

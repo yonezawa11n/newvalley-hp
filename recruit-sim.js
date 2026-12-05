@@ -9,6 +9,21 @@
     // 正社員（児童指導員・新規事業所）月給（円）
     seiTrain: [204500, 206500],   // 研修期間（2〜4か月）
     seiMain: [211500, 215500],    // 児童指導員へ移行後
+    // 給与表（施設従事系基本給ベース）：月給＝基本給＋職能給（処遇改善含む・等級で変わる）＋業務手当
+    // 公開は管理A・児発管まで（統括管理・マネージャーは金額を出さない）
+    ladder: [
+      { t: '指導員・研修', s: '入社後2〜4か月。仕事を覚えながら、児童指導員Bへ', m: [204500, 206500], train: true },
+      { t: '児童指導員B', s: '児童指導員としてのスタート', m: [211500, 215500] },
+      { t: '児童指導員A', s: '経験・評価により等級が上がります', m: [218500, 222000] },
+      { t: '児童指導員S', s: '', m: [235500, 238000] },
+      { t: '児童指導員S+', s: '', m: [244500, 247000] },
+      { t: '児童指導員L', s: '現場のリーダー', m: [256000, 258000] },
+      { t: '管理B', s: '事業所の運営を担う', m: [271000, 273500] },
+      { t: '管理A', s: '', m: [315000, 317000] },
+      { t: '児童発達支援管理責任者（兼務）', s: '実務経験と研修修了が必要。役職の月給に、兼務役職手当100,000円＋資格手当5,000円がつきます（例は管理Aと兼務）', m: [420000, 422000] }
+    ],
+    // 資格手当（月額・円）
+    allow: { child: 5000, fukushi: 5000, kodo: 1000 },
     // 短時間社員：正社員の給与に対する割合（採用サイトの表記に合わせる）
     ratio: { s32: 0.8, s28: 0.6 },
     // パート時給（円）と、新規事業所の平日の勤務時間（13:00〜18:00 など＝5時間）
@@ -139,14 +154,14 @@
       payLines.push('研修期間（2〜4か月）は 月給 ' + yen(c.seiTrain[0]) + '〜' + yen(c.seiTrain[1]));
       payLines.push('12か月分で 約' + man(c.seiMain[0] * 12) + '〜' + man(c.seiMain[1] * 12) + '（このほかに賞与あり）');
       payLines.push('年間休日105日＋夏季3日・冬季3日・バースデー休暇1日、有給休暇10日');
-      if (noLic) notes.push('この月給には、送迎を担当する方の運転手当が入っています。運転免許がない場合の金額は、面談でご案内します。');
+      notes.push('ほかに、運転手当（運転免許があり送迎をする社員）、精勤手当・会議手当（各10,000円・条件あり）、家族手当（1人5,000円）、通勤費があります。');
     } else if (A.style === 's32' || A.style === 's28') {
       var r = c.ratio[A.style];
       payTitle = '短時間社員の月給（目安）';
       payBig = '月給 約' + man(c.seiMain[0] * r) + '〜' + man(c.seiMain[1] * r);
       payLines.push('正社員の月給の' + Math.round(r * 100) + '%で計算した目安です。くわしい金額は面談でご案内します。');
       payLines.push('社員（契約社員）として働けます。曜日・時間はご家庭に合わせて相談できます。');
-      if (noLic) notes.push('運転免許がない場合は、運転手当の分が変わります。金額は面談でご案内します。');
+      notes.push('ほかに、運転手当（運転免許があり送迎をする社員）や資格手当などがあります。');
     } else {
       var h = c.partHoursPerDay * A.days * c.weeksPerMonth;
       payTitle = 'パートの月収（目安）';
@@ -161,6 +176,25 @@
       notes.push('放デイの「指導員」は送迎があるため、普通自動車免許が必要です。');
       other = '<a class="sm-other" href="careers/career/kaigo/">訪問介護（クラージュ）など、ほかの働き方もご案内できます ' + arrow() + '</a>';
     }
+
+    var allowList = [];
+    if (has('hoiku') || has('kyoin') || has('univ') || A.exp === 'child2') allowList.push('保育士・児童指導員 月' + c.allow.child.toLocaleString() + '円');
+    if (has('shafuku')) allowList.push('社会福祉士・精神保健福祉士 月' + c.allow.fukushi.toLocaleString() + '円');
+    var showAllow = allowList.length && A.style !== 'part';
+
+    var r2 = (A.style === 's32' || A.style === 's28') ? c.ratio[A.style] : 1;
+    var nowIdx = asJido ? 0 : -1;
+    var road = c.ladder.map(function (st, k) {
+      var lo = st.m[0] * r2, hi = st.m[1] * r2;
+      var mon = (r2 < 1 ? '月給 約' + man(lo) + '〜' + man(hi) : '月給 ' + yen(lo) + '〜' + yen(hi));
+      var yr = st.train ? '' : '<i>12か月で 約' + Math.round(lo * 12 / 10000) + '〜' + Math.round(hi * 12 / 10000) + '万円</i>';
+      return '<li class="' + (k === nowIdx ? 'now' : '') + (k === c.ladder.length - 1 ? ' top' : '') + '">' + (k === nowIdx ? '<span class="here">ここからスタート</span>' : '') +
+        '<b>' + esc(st.t) + '</b><em>' + esc(mon) + '</em>' + yr + (st.s ? '<small>' + esc(st.s) + '</small>' : '') + '</li>';
+    }).join('');
+    var roadHead = A.style === 'part' ? '社員になった場合の、これからの道すじ' : (r2 < 1 ? 'これからの道すじ（短時間社員の場合・正社員の' + Math.round(r2 * 100) + '%）' : 'これからの道すじ');
+    var roadHtml = '<div class="sm-road"><h4>' + esc(roadHead) + '</h4>' +
+      (asJido ? '' : '<p class="sm-road-n">資格がない方は「指導員」からスタートし、児童指導員の対象になると、この道すじに進めます。</p>') +
+      '<ol>' + road + '</ol><p class="sm-road-n">このほかに、さらに上の役職（統括管理など）もあります。年収は月給×12か月で、賞与は含みません。等級は経験・評価により上がります。</p></div>';
 
     var startMsg = { feb: '2月の入社、大歓迎です。面接は12月から行っています。', mar: '3月からの入社でも大丈夫です。面接は12月から行っています。', apr: '4月からの入社でも大丈夫です。面接は12月から行っています。', later: '後からの入社でも大丈夫です。まずは見学・相談だけでもどうぞ。', undecided: 'まだ決まっていなくても大丈夫です。まずは見学・相談だけでもどうぞ。' }[A.start];
 
@@ -185,7 +219,9 @@
         '<div class="sm-pay"><p class="k">' + esc(payTitle) + '</p><p class="v">' + esc(payBig) + '</p>' +
           '<ul>' + payLines.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
         (notes.length ? '<ul class="sm-notes">' + notes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        (showAllow ? '<div class="sm-allow"><b>あなたの資格手当（月額・上の月給とは別）</b><ul>' + allowList.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
         other +
+        roadHtml +
         '<p class="sm-start-msg">' + esc(startMsg) + '</p>' +
         '<div class="sm-cta">' +
           '<p class="sm-cta-t">この結果をもとに、まずは気軽に相談してみませんか？</p>' +

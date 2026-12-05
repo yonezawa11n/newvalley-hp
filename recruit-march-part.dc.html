@@ -256,6 +256,31 @@ body{margin:0;background:#fdf8f1}
  .way .top{grid-template-columns:90px 1fr}.way img{width:90px;height:100px}
 }
 @media(prefers-reduced-motion:reduce){.rp .btn{transition:none}}
+/* キャリアアップの道すじ（給与表：施設従事系基本給ベース） */
+.ladder{max-width:860px;margin:0 auto;display:grid;gap:8px}
+.lad{display:grid;grid-template-columns:200px 1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 20px;position:relative}
+.lad b{font:900 15.5px 'Zen Maru Gothic',sans-serif}
+.lad em{font:900 17px 'Zen Maru Gothic',sans-serif;color:var(--coral);font-style:normal}
+.lad i{font-style:normal;font:700 13px 'Zen Maru Gothic',sans-serif;color:#4d9447;background:#eef5e6;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.lad small{grid-column:1/-1;font-size:12.5px;color:var(--sub);line-height:1.6}
+.lad.st{border-color:#f8d8dc;background:#fff7f8}.lad.mg{background:#fff6ec;border-color:#fbe0c4}.lad.jh{background:linear-gradient(90deg,#fff3e6,#fde9ec);border:2px solid #f2b5a4}
+.lad .bar{grid-column:1/-1;height:6px;border-radius:99px;background:#f5e8dc;overflow:hidden}.lad .bar span{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--orange))}
+.ladder-n{max-width:860px;margin:12px auto 0;font-size:12.5px;color:var(--sub);line-height:1.8}
+@media(max-width:700px){.lad{grid-template-columns:1fr auto;padding:12px 16px}.lad b{grid-column:1/-1}.lad em{font-size:16px}}
+/* お給料チェック：道すじ・資格手当 */
+.sm-allow{margin-top:12px;background:#f1f7ea;border-radius:16px;padding:12px 16px;font-size:13.5px}.sm-allow b{font:700 14px 'Zen Maru Gothic',sans-serif;color:#4d9447}.sm-allow ul{margin:4px 0 0;padding-left:1.2em}
+.sm-road{margin-top:18px}.sm-road h4{margin:0 0 8px;font:900 16px 'Zen Maru Gothic',sans-serif}
+.sm-road ol{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid #f5e0d0;display:grid;gap:8px}
+.sm-road li{position:relative;background:#fffaf4;border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6}
+.sm-road li:before{content:"";position:absolute;left:-26px;top:16px;width:11px;height:11px;border-radius:50%;background:#f2c3a8;border:2px solid #fff}
+.sm-road li.now{background:#fff0ee;box-shadow:0 0 0 2px var(--coral) inset}.sm-road li.now:before{background:var(--coral)}
+.sm-road li.top{background:#fff3e6}
+.sm-road li b{display:block;font:900 14.5px 'Zen Maru Gothic',sans-serif}
+.sm-road li em{font-style:normal;font:900 14.5px 'Zen Maru Gothic',sans-serif;color:var(--coral);margin-right:8px}
+.sm-road li i{display:block;font-style:normal;font-size:12.5px;color:#4d9447;font-weight:700}
+.sm-road li small{display:block;color:var(--sub);font-size:12px}
+.sm-road .here{display:inline-block;font:900 11.5px 'Zen Maru Gothic',sans-serif;color:#fff;background:var(--coral);border-radius:999px;padding:1px 10px;margin-bottom:3px}
+.sm-road-n{margin:8px 0 0;font-size:12px;color:var(--sub);line-height:1.7}
 /* お給料チェック */
 #sim-box{scroll-margin-top:84px}
 .sim{margin-top:56px;background:linear-gradient(135deg,#fff3e6,#fde9ec);border-radius:32px;padding:34px 20px}
@@ -387,12 +412,28 @@ body{margin:0;background:#fdf8f1}
  <div class="learn"><img src="uploads/oshirase/kyodo-kensyu-2026-11.jpg" alt="オンライン研修を受けるスタッフ" loading="lazy"><div><b>研修でしっかり学べます</b><p>勉強会や研修で、支援の基本からチームでの動き方まで学べます。ブランクがある方や、はじめての方も安心してスタートできます。</p></div></div>
 </div></section>
 
+<section class="sec" id="career"><div class="in">
+ <div class="ttl"><h2>キャリアアップの道すじ</h2><p>正社員の月給の目安です。経験・評価により等級・役職が上がります。</p></div>
+ <div class="ladder">
+<div class="lad st"><b>指導員・研修</b><em>月給 204,500円〜206,500円</em><div class="bar"><span style="width:49%"></span></div><small>入社後2〜4か月。仕事を覚えながら児童指導員Bへ</small></div>
+<div class="lad st"><b>児童指導員B</b><em>月給 211,500円〜215,500円</em><i>12か月で 約254〜259万円</i><div class="bar"><span style="width:51%"></span></div><small>児童指導員としてのスタート</small></div>
+<div class="lad st"><b>児童指導員A</b><em>月給 218,500円〜222,000円</em><i>12か月で 約262〜266万円</i><div class="bar"><span style="width:53%"></span></div></div>
+<div class="lad st"><b>児童指導員S</b><em>月給 235,500円〜238,000円</em><i>12か月で 約283〜286万円</i><div class="bar"><span style="width:56%"></span></div></div>
+<div class="lad st"><b>児童指導員S+</b><em>月給 244,500円〜247,000円</em><i>12か月で 約293〜296万円</i><div class="bar"><span style="width:59%"></span></div></div>
+<div class="lad st"><b>児童指導員L</b><em>月給 256,000円〜258,000円</em><i>12か月で 約307〜310万円</i><div class="bar"><span style="width:61%"></span></div><small>現場のリーダー</small></div>
+<div class="lad mg"><b>管理B</b><em>月給 271,000円〜273,500円</em><i>12か月で 約325〜328万円</i><div class="bar"><span style="width:65%"></span></div><small>事業所の運営を担う</small></div>
+<div class="lad mg"><b>管理A</b><em>月給 315,000円〜317,000円</em><i>12か月で 約378〜380万円</i><div class="bar"><span style="width:75%"></span></div></div>
+<div class="lad jh"><b>児童発達支援管理責任者（兼務）</b><em>月給 420,000円〜422,000円</em><i>12か月で 約504〜506万円</i><div class="bar"><span style="width:100%"></span></div><small>実務経験と研修修了が必要。役職の月給に、兼務役職手当100,000円＋資格手当5,000円がつきます（金額は管理Aと兼務した場合の例）</small></div>
+ </div>
+ <p class="ladder-n">※月給は 基本給＋職能給（処遇改善含む）＋業務手当 です。年収は月給×12か月の目安で、賞与・運転手当・資格手当・精勤手当・会議手当・家族手当・通勤費は含みません。このほかに、さらに上の役職（統括管理など）もあります。</p>
+</div></section>
+
 <section class="sec" id="youkou"><div class="in">
  <div class="ttl"><h2>募集要項</h2><p>タップすると詳しい条件が開きます。</p></div>
  <div class="yk">
   <details id="yk-sei" open><summary><span class="tg">正社員</span>児童指導員（新規事業所・オープニング）</summary><dl>
    <dt>勤務地</dt><dd>大和市（2027年2月オープン予定の新規事業所）<small>オープンまでは今ある事業所で研修します</small></dd>
-   <dt>給与</dt><dd>研修期間（2〜4か月）：月給 204,500円〜206,500円<br>児童指導員へ移行後：月給 211,500円〜215,500円<small>基本給＋職能給（処遇改善含む）＋業務手当。送迎を担当する方は運転手当を含みます。ほかに資格手当・家族手当・精勤手当・会議手当（条件あり）、通勤費（実費・月20,000円まで）</small></dd>
+   <dt>給与</dt><dd>研修期間（2〜4か月）：月給 204,500円〜206,500円<br>児童指導員へ移行後：月給 211,500円〜215,500円<small>基本給＋職能給（処遇改善含む・等級で決定）＋業務手当。経験・評価により等級・役職が上がります（<a href="#career">キャリアアップの道すじ</a>）。<br>ほかに、運転手当（運転免許があり送迎をする方）、資格手当（保育士・児童指導員 5,000円／社会福祉士など 5,000円／行動援護・強度行動障害 1,000円）、精勤手当・会議手当（各10,000円・条件あり）、家族手当（1人5,000円）、通勤費（実費・月20,000円まで）</small></dd>
    <dt>勤務時間</dt><dd>学校がある日 10:30〜19:30<br>学校が休みの日 9:00〜18:00<small>休憩あり・シフト制</small></dd>
    <dt>休日・休暇</dt><dd>公休 年105日／夏季休暇3日／冬季休暇3日／バースデー休暇1日／有給休暇10日</dd>
    <dt>応募資格</dt><dd>保育士・教員免許・幼稚園教諭・児童指導員任用資格など<small>運転免許がある方は優遇（なくても応募できます）。当てはまるか分からない方もご相談ください。</small></dd>
@@ -402,7 +443,7 @@ body{margin:0;background:#fdf8f1}
   <details id="yk-tan"><summary><span class="tg g">短時間社員</span>児童指導員（週32時間・週28時間）</summary><dl>
    <dt>勤務地</dt><dd>大和市（新規事業所）</dd>
    <dt>雇用形態</dt><dd>社員（契約社員）</dd>
-   <dt>給与</dt><dd>週32時間：正社員の給与の80%<br>週28時間：正社員の給与の60%<small>くわしい金額は面談でご案内します。通勤費（実費・月20,000円まで）</small></dd>
+   <dt>給与</dt><dd>週32時間：正社員の給与の80%（児童指導員B 月給 約16.9万円〜）<br>週28時間：正社員の給与の60%（児童指導員B 月給 約12.7万円〜）<small>くわしい金額は面談でご案内します。通勤費（実費・月20,000円まで）</small></dd>
    <dt>勤務時間</dt><dd>週32時間 または 週28時間<small>曜日・時間はご家庭に合わせて相談できます</small></dd>
    <dt>応募資格</dt><dd>正社員と同じ<small>運転免許がある方は優遇（なくても応募できます）</small></dd>
    <dt>くわしく</dt><dd><a href="short-time.dc.html">短時間社員制度について</a></dd>

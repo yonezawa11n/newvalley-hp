@@ -7,12 +7,14 @@
   var CONFIG = {
     // 訪問介護（正社員・週40時間）の年収モデル（万円）
     homon: { year1: 350, mid: 420, satsu: 500, manager: [500], director: 920 },
-    // 放課後等デイ（正社員）の目安（万円）※訪問介護の年収モデルに合わせた目安
-    hoday: { staff: [350, 420], jihatsu: [420, 500] },
+    // 放課後等デイ（正社員）の目安（万円）＝給与表（施設従事系基本給ベース）の月給×12（賞与・手当は含まない）
+    // 児童指導員B 211,500円〜 → 児童指導員L 258,000円、管理B 271,000円〜管理A 317,000円、
+    // 児発管は役職の月給＋兼務役職手当100,000円＋資格手当5,000円（児童指導員L〜管理Aと兼務の例）
+    hoday: { staffB: [254, 259], staff: [262, 310], kanri: [325, 380], jihatsu: [433, 506] },
     // シェアハウス夜勤専従（正社員）：月給297,700円×12＝約357万円、夜勤5回なら月322,700円×12＝約387万円
     share: { staff: [357, 387] },
     // 短時間社員（契約社員）は正社員の何割で計算するか
-    ratio: { ft: 1, s32: 0.8, s28: 0.7 },
+    ratio: { ft: 1, s32: 0.8, s28: 0.6 },
     // 放デイ パートの時給（円）
     partWage: [1226, 1500],
     weeksPerYear: 52,
@@ -175,13 +177,15 @@
     var p = { field: 'hoday', job: '児童指導員・指導員（放課後等デイ）', href: R + 'career/jido/' };
     var steps = [
       { t: '指導員', s: '資格要件なし。強度行動障害の資格は社内で取得できます', wage: true },
-      { t: '児童指導員（正社員）', s: '保育士・教員免許・児童指導員任用資格など。児童福祉事業に2年以上従事でも対象', inc: c.staff },
-      { t: '児童発達支援管理責任者', s: '実務経験と研修修了が必要。個別支援計画・現場マネジメントを担う', inc: c.jihatsu, plus: true }
+      { t: '児童指導員B（正社員）', s: '保育士・教員免許・児童指導員任用資格など。児童福祉事業に2年以上従事でも対象。入社後2〜4か月の研修のあと', inc: c.staffB },
+      { t: '児童指導員A・S・S+・L', s: '経験・評価により等級が上がります。Lは現場のリーダー', inc: c.staff },
+      { t: '管理B・管理A', s: '事業所の運営を担う管理職', inc: c.kanri },
+      { t: '児童発達支援管理責任者（兼務）', s: '実務経験と研修修了が必要。役職の月給に兼務役職手当10万円＋資格手当がつきます。さらに上の役職（統括管理など）もあります', inc: c.jihatsu }
     ];
     var now;
-    if (has('kanri') && A.exp >= 4) { now = 2; p.pos = '児童発達支援管理責任者（児発管）'; p.inc = c.jihatsu; p.plus = true; p.job = '管理・専門職（児発管）'; p.href = R + 'career/kanri/'; }
-    else if (child) { now = 1; p.pos = '児童指導員'; p.inc = c.staff; }
-    else { now = 0; p.pos = '指導員'; p.inc = c.staff; p.note = '資格がない場合はパートでのスタートが中心です。正社員の条件は面談でご相談ください。'; }
+    if (has('kanri') && A.exp >= 4) { now = 4; p.pos = '児童発達支援管理責任者（児発管）'; p.inc = c.jihatsu; p.job = '管理・専門職（児発管）'; p.href = R + 'career/kanri/'; }
+    else if (child) { now = 1; p.pos = '児童指導員'; p.inc = c.staffB; }
+    else { now = 0; p.pos = '指導員'; p.inc = c.staffB; p.note = '資格がない場合はパートでのスタートが中心です。正社員の条件は面談でご相談ください。'; }
     p.steps = steps; p.now = now;
     if (A.style === 'part') {
       var w = CONFIG.partWage, h = A.hours || 20, wk = CONFIG.weeksPerYear;
@@ -259,7 +263,7 @@
     ].join('\n');
 
     var styleNote = A.style === 's32' ? '週32時間の短時間社員（契約社員）として、正社員の8割で計算しています。' :
-      A.style === 's28' ? '週28時間の短時間社員（契約社員）として、正社員の7割で計算しています。' :
+      A.style === 's28' ? '週28時間の短時間社員（契約社員）として、正社員の6割で計算しています。' :
       A.style === 'part' && main.partInc ? '時給 × 週' + A.hours + '時間 × 52週で計算しています。' : '';
 
     box.innerHTML =
@@ -291,7 +295,7 @@
           '<a class="btn btn-line" href="' + LINE_URL + '" target="_blank" rel="noopener">LINEで相談する</a>' +
         '</div>' +
         '<div class="rs-tools"><button type="button" class="dg-copy">結果をコピー（LINEに貼り付けできます）</button><button type="button" class="dg-retry">もう一度診断する</button></div>' +
-        '<p class="note">※金額は目安です。実際の給与・ポジションは、経験・資格・勤務内容により面談で決まります。放課後等デイ・児発管の年収は、訪問介護の年収モデルに合わせた目安です。</p>' +
+        '<p class="note">※金額は目安です。実際の給与・ポジションは、経験・資格・勤務内容により面談で決まります。放課後等デイの年収は、給与表の月給×12か月の目安です（賞与・手当は含みません）。</p>' +
       '</div>';
 
     box.querySelector('.dg-retry').onclick = start;

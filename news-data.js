@@ -14,6 +14,18 @@
 
 var NEWS_DATA = [
   {
+    id: 'biz-hp-update-day1-2026-12',
+    date: '2026-12-04',
+    category: 'お知らせ',
+    title: '営業部HP更新中。1日目。',
+    excerpt: '営業部（地域連携事業部）のホームページを更新中です。1日目。少しずつ内容を増やしていきます。',
+    image: '',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">営業部HP更新中。1日目。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">少しずつ内容を増やしていきます。</p>
+    `
+  },
+  {
     id: 'xmobile-dairiten-2026-12',
     date: '2026-12-01',
     category: 'お知らせ',

@@ -43,7 +43,7 @@
   <p class="crumb"><a href="/business/">地域連携事業部トップ</a>　/　スタッフ紹介</p>
   <p class="en k">Staff</p>
   <h1>相談する人の顔が、<br>見えるように。</h1>
-  <p>事業所さまのご相談は、このメンバーが担当します。福祉の現場のことも、アプリやスマホのことも、気軽に話しかけてください。</p>
+  <p>スタッフ紹介は準備中です。公開まで、もうしばらくお待ちください。</p>
 </div></section>
 <section><div class="in">
   <div class="staff" id="staff"></div>
@@ -55,7 +55,9 @@ var STAFF = [
   { name:'清水 七海', kana:'しみず ななみ', en:'Nanami Shimizu', role:'', photo:'/business/img/staff/shimizu.webp', from:'神奈川県', before:'携帯ショップ店員', good:'', like:'', msg:'' },
   { name:'新谷 邦彦', kana:'しんや くにひこ', en:'Kunihiko Shinya', role:'', photo:'/business/img/staff/shinya.webp', from:'山梨県', before:'営業職', good:'', like:'', msg:'' }
 ];
+var STAFF_OPEN=false; /* 公開するときは true */
 (function(){
+  if(!STAFF_OPEN) return;
   var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var rows=[['from','出身'],['before','前職'],['good','得意なこと'],['like','好きなこと']];
   document.getElementById('staff').innerHTML=STAFF.map(function(s){

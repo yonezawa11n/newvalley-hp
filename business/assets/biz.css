@@ -441,3 +441,4 @@ form input:focus,form textarea:focus{ border-color:var(--grn); box-shadow:0 0 0 
 .sm:hover .arr{ transform:translateX(4px); }
 .staff-top .more{ display:inline-block; margin-top:26px; }
 @media (max-width:900px){ .sm3{ grid-template-columns:1fr; } }
+.staff-top .soon{margin-top:28px;padding:28px;border:1px dashed #cfe3d6;border-radius:12px;background:#f6fbf8;text-align:center;color:#4a5a50}

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>パンフレット・資料の管理 — NewValley</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#faf7f0;font-family:'Noto Sans JP',sans-serif;color:#43332a;min-height:100vh;}
+.header{background:#43332a;padding:18px 32px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.header h1{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#fff;}
+.header a{text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;color:rgba(255,255,255,.7);}
+.header a:hover{color:#fff;}
+.header .sp{margin-left:auto;}
+.wrap{max-width:860px;margin:0 auto;padding:36px 24px 80px;}
+#lock-screen{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 60px);padding:16px;}
+.lock-card{background:#fff;border-radius:24px;padding:48px 44px;box-shadow:0 8px 32px rgba(67,51,42,.1);width:100%;max-width:380px;text-align:center;}
+.lock-card h2{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:22px;margin-bottom:8px;}
+.lock-card p{font-size:13px;color:#a99c8f;margin-bottom:28px;}
+.lock-input{width:100%;padding:14px 18px;border:2px solid #ece4d4;border-radius:12px;font-size:16px;text-align:center;letter-spacing:.2em;outline:none;}
+.lock-input:focus{border-color:#6f9fc1;}
+.lock-btn{margin-top:16px;width:100%;padding:14px;background:#43332a;color:#fff;border:none;border-radius:999px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;cursor:pointer;}
+.lock-err{color:#c86880;font-size:13px;margin-top:10px;display:none;}
+#main-screen{display:none;}
+.section-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:20px;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.section-title::before{content:'';display:block;width:5px;height:22px;background:#6f9fc1;border-radius:3px;}
+.card{background:#fff;border-radius:20px;padding:32px 36px;box-shadow:0 4px 20px rgba(67,51,42,.07);margin-bottom:40px;}
+@media (max-width:600px){.card{padding:24px 18px;}.header{padding:14px 16px;}}
+label{display:block;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:13px;color:#6b6358;margin-bottom:8px;}
+.req{color:#c86880;font-size:11px;margin-left:6px;}
+.field{margin-bottom:22px;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media (max-width:600px){.row{grid-template-columns:1fr;}}
+input[type=text],input[type=date],select,textarea{width:100%;padding:13px 16px;border:2px solid #ece4d4;border-radius:12px;font-family:'Noto Sans JP',sans-serif;font-size:14px;color:#43332a;background:#fff;outline:none;}
+input:focus,select:focus,textarea:focus{border-color:#6f9fc1;}
+textarea{resize:vertical;min-height:96px;line-height:1.8;}
+.hint{font-size:12px;color:#a99c8f;margin-top:6px;line-height:1.6;}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px 20px;border:2.5px dashed #c8b89a;border-radius:14px;background:#faf7f0;cursor:pointer;text-align:center;transition:border-color .18s,background .18s;}
+.dropzone:hover{border-color:#6f9fc1;background:#f4f9fc;}
+.dropzone.dragover{border-color:#4a7a3f;background:#eef7ea;}
+.dropzone.busy{opacity:.6;pointer-events:none;}
+.dz-main{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:15px;color:#6b6358;}
+.dz-sub{font-size:12px;color:#a99c8f;}
+.status{font-size:13px;margin-top:8px;min-height:1em;}
+.status.ok{color:#2e7d32;}.status.err{color:#c62828;}.status.run{color:#6f9fc1;}
+.thumb-box{display:none;margin-top:16px;gap:18px;align-items:flex-start;}
+.thumb-box.show{display:flex;}
+@media (max-width:600px){.thumb-box.show{flex-direction:column;}}
+.thumb-pv{flex:none;width:180px;height:240px;background:#f3eee6;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;}
+.thumb-pv img{max-width:100%;max-height:100%;box-shadow:0 3px 10px rgba(67,51,42,.18);}
+.thumb-opts{flex:1;min-width:0;}
+.radio{display:flex;align-items:center;gap:8px;font-family:'Noto Sans JP',sans-serif;font-weight:500;font-size:14px;color:#43332a;margin-bottom:10px;cursor:pointer;}
+.radio input{width:18px;height:18px;accent-color:#4a7a3f;}
+.small-btn{padding:8px 16px;border:1.5px solid #e0c8b8;border-radius:999px;background:#fff;color:#6b6358;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:12px;cursor:pointer;}
+.small-btn:hover{border-color:#6f9fc1;color:#6f9fc1;}
+.submit-btn{width:100%;padding:16px;background:#4a7a3f;color:#fff;border:none;border-radius:999px;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #365c2e;}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;}
+.cancel-btn{width:100%;margin-top:12px;padding:12px;background:#fff;color:#6b6358;border:2px solid #e0d4c0;border-radius:999px;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:none;}
+.msg{text-align:center;padding:14px;border-radius:12px;font-weight:700;font-size:14px;margin-top:16px;display:none;}
+.msg.ok{display:block;background:#e8f5e9;color:#2e7d32;}
+.msg.err{display:block;background:#fce4e4;color:#c62828;}
+.item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #f0e8d8;}
+.item:last-child{border-bottom:none;}
+.item-thumb{flex:none;width:54px;height:72px;border-radius:6px;overflow:hidden;background:#f0e8d8;display:flex;align-items:center;justify-content:center;font-size:10px;color:#a99c8f;}
+.item-thumb img{width:100%;height:100%;object-fit:contain;}
+.item-body{flex:1;min-width:0;}
+.item-meta{font-size:11px;color:#a99c8f;margin-bottom:4px;}
+.item-cat{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#6f9fc1;padding:2px 8px;border-radius:999px;margin-right:6px;}
+.item-title{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.item-btns{flex:none;display:flex;gap:6px;}
+.del-btn:hover{border-color:#c86880 !important;color:#c86880 !important;}
+.badge-fixed{font-size:10px;font-weight:700;color:#a99c8f;background:#f0e8d8;padding:3px 8px;border-radius:999px;}
+.empty{text-align:center;padding:36px 0;color:#a99c8f;font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📄 パンフレット・資料の管理</h1>
+  <a class="sp" href="admin.html">お知らせの管理 →</a>
+  <a href="shiryo.dc.html" target="_blank" rel="noopener">公開ページを見る ↗</a>
+</div>
+
+<div id="lock-screen">
+  <div class="lock-card">
+    <h2>管理者ログイン</h2>
+    <p>お知らせの管理と同じパスワードです</p>
+    <input class="lock-input" type="password" id="pw-input" placeholder="●●●●●●●●" autocomplete="current-password">
+    <button class="lock-btn" id="login-btn" type="button">ログイン</button>
+    <div class="lock-err" id="pw-err">パスワードが違います</div>
+  </div>
+</div>
+
+<div id="main-screen">
+  <div class="wrap">
+    <div class="section-title" id="form-title">新しい資料を公開する</div>
+    <div class="card">
+      <div class="field">
+        <label>PDFファイル<span class="req">必須</span></label>
+        <div class="dropzone" id="pdf-drop">
+          <div class="dz-main">ここにPDFをドラッグ、またはクリックして選ぶ</div>
+          <div class="dz-sub">30MBまで。表紙の画像とページ数は自動で作ります</div>
+        </div>
+        <input type="file" id="pdf-file" accept="application/pdf" style="display:none;">
+        <div class="status" id="pdf-status"></div>
+
+        <div class="thumb-box" id="thumb-box">
+          <div class="thumb-pv"><img id="thumb-img" alt="表紙のプレビュー"></div>
+          <div class="thumb-opts">
+            <label>一覧に出す表紙</label>
+            <label class="radio"><input type="radio" name="thumb-mode" value="page"> 1ページ目をそのまま使う</label>
+            <label class="radio"><input type="radio" name="thumb-mode" value="trifold"> 三つ折りの表紙（1ページ目の右側）</label>
+            <label class="radio"><input type="radio" name="thumb-mode" value="custom"> 自分で画像を選ぶ</label>
+            <input type="file" id="thumb-file" accept="image/*" style="display:none;">
+            <div class="hint">三つ折りのPDFは、右側が表紙になるように作っているので「三つ折りの表紙」を選んでください。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-title">資料名<span class="req">必須</span></label>
+        <input type="text" id="f-title" maxlength="80" placeholder="例：NewValley 採用パンフレット 2027">
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-category">種類</label>
+          <select id="f-category">
+            <option>会社案内</option>
+            <option>求人・採用</option>
+            <option>相談支援</option>
+            <option>放課後等デイサービス</option>
+            <option>訪問介護</option>
+            <option>研修</option>
+            <option>お知らせ・チラシ</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-date">公開日</label>
+          <input type="date" id="f-date">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="f-size">形</label>
+          <input type="text" id="f-size" list="size-list" maxlength="20" placeholder="例：A4 三つ折り">
+          <datalist id="size-list">
+            <option value="A4 1枚"><option value="A4 両面"><option value="A4 三つ折り"><option value="A4 冊子"><option value="A3 二つ折り"><option value="B5 チラシ">
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="f-pages">ページ数</label>
+          <input type="text" id="f-pages" inputmode="numeric" maxlength="3" placeholder="自動で入ります">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="f-desc">説明</label>
+        <textarea id="f-desc" maxlength="200" placeholder="一覧に出る短い説明（60〜100字くらい）"></textarea>
+        <div class="hint">個人の名前・電話番号・利用者さんの情報は書かないでください。</div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" type="button">公開する</button>
+      <button class="cancel-btn" id="cancel-btn" type="button">編集をやめる</button>
+      <div class="msg" id="msg"></div>
+    </div>
+
+    <div class="section-title">公開中の資料</div>
+    <div class="card" style="padding:20px 28px;">
+      <div id="list"><div class="empty">読み込み中...</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="docs-data.js"></script>
+<script src="assets/vendor/pdfjs/pdf.min.js"></script>
+<script type="module">
+import { upload } from './assets/vendor/blob-client.js';
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/vendor/pdfjs/pdf.worker.min.js';
+
+const API = '/api/docs-admin';
+const KEY = 'nv_admin_pass';
+const $ = (id) => document.getElementById(id);
+let PASS = '';
+let editingId = null;
+let state = { pdfFile: null, pdfUrl: '', page1: null, customThumb: null, thumbUrl: '' };
+let uploadedNow = [];  // この画面で上げたが、まだ公開していないファイル
+
+/* ---------- ログイン ---------- */
+async function post(payload) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: PASS, ...payload }) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || '通信に失敗しました');
+  return data;
+}
+async function login(pw) {
+  PASS = pw;
+  try {
+    await post({ action: 'check' });
+    sessionStorage.setItem(KEY, pw);
+    $('lock-screen').style.display = 'none';
+    $('main-screen').style.display = 'block';
+    loadList();
+  } catch (e) {
+    sessionStorage.removeItem(KEY);
+    $('pw-err').textContent = e.message;
+    $('pw-err').style.display = 'block';
+  }
+}
+$('login-btn').onclick = () => login($('pw-input').value);
+$('pw-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') login($('pw-input').value); });
+const saved = sessionStorage.getItem(KEY);
+if (saved) login(saved);
+
+$('f-date').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+/* ---------- 表示用 ---------- */
+function setStatus(text, cls) { const s = $('pdf-status'); s.textContent = text; s.className = 'status ' + (cls || ''); }
+function showMsg(text, ok) { const m = $('msg'); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function stamp() { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 7); }
+
+async function putBlob(file, ext) {
+  const res = await upload('nv-docs/' + stamp() + '.' + ext, file, {
+    access: 'public',
+    handleUploadUrl: API,
+    clientPayload: PASS,
+    multipart: file.size > 8 * 1024 * 1024,
+  });
+  uploadedNow.push(res.url);
+  return res.url;
+}
+
+/* ---------- PDF を選ぶ ---------- */
+const drop = $('pdf-drop');
+drop.onclick = () => $('pdf-file').click();
+$('pdf-file').onchange = (e) => { if (e.target.files[0]) pickPdf(e.target.files[0]); e.target.value = ''; };
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('dragover'); }));
+['dragleave', 'dragend'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('dragover'); }));
+drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('dragover'); const f = e.dataTransfer.files[0]; if (f) pickPdf(f); });
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('drop', (e) => e.preventDefault());
+
+async function pickPdf(file) {
+  if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { setStatus('❌ PDFファイルを選んでください', 'err'); return; }
+  if (file.size > 30 * 1024 * 1024) { setStatus('❌ 30MBまでです（今: ' + (file.size / 1048576).toFixed(1) + 'MB）', 'err'); return; }
+  setStatus('⏳ 表紙を作っています…', 'run');
+  drop.classList.add('busy');
+  try {
+    const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+    const page = await pdf.getPage(1);
+    const v = page.getViewport({ scale: 1 });
+    const scale = 1400 / Math.max(v.width, v.height);
+    const vp = page.getViewport({ scale });
+    const cv = document.createElement('canvas');
+    cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    state.pdfFile = file;
+    state.pdfUrl = '';
+    state.page1 = cv;
+    state.customThumb = null;
+    $('f-pages').value = pdf.numPages;
+    if (!$('f-title').value) $('f-title').value = file.name.replace(/\.pdf$/i, '').replace(/_/g, ' ').slice(0, 80);
+    // 横長（A4横の三つ折りなど）なら三つ折りの表紙を最初に選んでおく
+    const landscape = v.width / v.height > 1.3;
+    document.querySelector('input[name=thumb-mode][value=' + (landscape ? 'trifold' : 'page') + ']').checked = true;
+    if (landscape && !$('f-size').value) $('f-size').value = 'A4 三つ折り';
+    $('thumb-box').classList.add('show');
+    refreshThumb();
+    setStatus('✅ ' + file.name + '（' + pdf.numPages + 'ページ・' + (file.size / 1048576).toFixed(1) + 'MB）を選びました。「公開する」で公開されます', 'ok');
+  } catch (e) {
+    setStatus('❌ PDFを読み込めませんでした（' + e.message + '）', 'err');
+  } finally {
+    drop.classList.remove('busy');
+  }
+}
+
+function thumbCanvas() {
+  const mode = (document.querySelector('input[name=thumb-mode]:checked') || {}).value;
+  if (mode === 'custom' && state.customThumb) return state.customThumb;
+  const src = state.page1;
+  if (!src) return null;
+  const out = document.createElement('canvas');
+  if (mode === 'trifold') {
+    // 巻三つ折り（外側）の右3分の1＝表紙（100/297）
+    const sx = Math.round(src.width * 197 / 297);
+    out.width = src.width - sx; out.height = src.height;
+    out.getContext('2d').drawImage(src, sx, 0, out.width, out.height, 0, 0, out.width, out.height);
+  } else {
+    out.width = src.width; out.height = src.height;
+    out.getContext('2d').drawImage(src, 0, 0);
+  }
+  return out;
+}
+function refreshThumb() {
+  const c = thumbCanvas();
+  if (c) $('thumb-img').src = c.toDataURL('image/jpeg', 0.85);
+}
+document.querySelectorAll('input[name=thumb-mode]').forEach((r) => r.addEventListener('change', () => {
+  if (r.value === 'custom' && r.checked && !state.customThumb) { $('thumb-file').click(); return; }
+  refreshThumb();
+}));
+$('thumb-file').onchange = (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const s = Math.min(1, 1400 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    state.customThumb = c;
+    URL.revokeObjectURL(img.src);
+    refreshThumb();
+  };
+  img.src = URL.createObjectURL(f);
+};
+
+/* ---------- 公開・更新 ---------- */
+$('submit-btn').onclick = async () => {
+  const title = $('f-title').value.trim();
+  if (!title) { showMsg('資料名を入れてください', false); return; }
+  if (!editingId && !state.pdfFile) { showMsg('PDFを選んでください', false); return; }
+  const btn = $('submit-btn');
+  btn.disabled = true;
+  try {
+    const doc = {
+      title,
+      category: $('f-category').value,
+      date: $('f-date').value,
+      size: $('f-size').value.trim(),
+      pages: $('f-pages').value.trim(),
+      description: $('f-desc').value.trim(),
+    };
+    if (state.pdfFile) {
+      btn.textContent = 'PDFをアップロード中…';
+      doc.pdf = await putBlob(state.pdfFile, 'pdf');
+      const c = thumbCanvas();
+      if (c) {
+        btn.textContent = '表紙をアップロード中…';
+        const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+        doc.thumb = await putBlob(new File([blob], 'thumb.jpg', { type: 'image/jpeg' }), 'jpg');
+      }
+    } else if (state.customThumb || state.thumbChanged) {
+      const c = thumbCanvas();
+      if (c) {
+        btn.textContent = '表紙をアップロード中…';
+        const blob = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.85));
+        doc.thumb = await putBlob(new File([blob], 'thumb.jpg', { type: 'image/jpeg' }), 'jpg');
+      }
+    }
+    btn.textContent = '保存中…';
+    if (editingId) await post({ action: 'update', id: editingId, doc });
+    else await post({ action: 'add', doc });
+    uploadedNow = [];
+    showMsg(editingId ? '更新しました' : '公開しました。公開ページに数十秒で反映されます', true);
+    resetForm();
+    loadList();
+  } catch (e) {
+    showMsg('❌ ' + e.message, false);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = editingId ? '更新する' : '公開する';
+  }
+};
+
+function resetForm() {
+  editingId = null;
+  if (uploadedNow.length) { post({ action: 'discard', urls: uploadedNow }).catch(() => {}); uploadedNow = []; }
+  state = { pdfFile: null, pdfUrl: '', page1: null, customThumb: null, thumbUrl: '' };
+  ['f-title', 'f-size', 'f-pages', 'f-desc'].forEach((id) => { $(id).value = ''; });
+  $('f-category').selectedIndex = 0;
+  $('f-date').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $('thumb-box').classList.remove('show');
+  setStatus('');
+  $('form-title').textContent = '新しい資料を公開する';
+  $('submit-btn').textContent = '公開する';
+  $('cancel-btn').style.display = 'none';
+  $('pdf-drop').querySelector('.dz-main').textContent = 'ここにPDFをドラッグ、またはクリックして選ぶ';
+}
+$('cancel-btn').onclick = () => { resetForm(); $('msg').className = 'msg'; };
+
+/* ---------- 一覧 ---------- */
+let current = [];
+async function loadList() {
+  let docs = [];
+  try { docs = (await (await fetch(API, { cache: 'no-store' })).json()).docs || []; } catch (e) {}
+  const fixed = (window.DOCS_DATA || []).filter((f) => !docs.some((d) => d.id === f.id)).map((f) => ({ ...f, fixed: true }));
+  current = docs.concat(fixed).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const el = $('list');
+  if (!current.length) { el.innerHTML = '<div class="empty">まだ資料はありません</div>'; return; }
+  el.innerHTML = current.map((d) => `
+    <div class="item">
+      <div class="item-thumb">${d.thumb ? `<img src="${esc(d.thumb)}" alt="">` : 'PDF'}</div>
+      <div class="item-body">
+        <div class="item-meta"><span class="item-cat">${esc(d.category)}</span>${esc(d.date)}${d.size ? '・' + esc(d.size) : ''}</div>
+        <div class="item-title">${esc(d.title)}</div>
+      </div>
+      <div class="item-btns">
+        <a class="small-btn" href="${esc(d.pdf)}" target="_blank" rel="noopener" style="text-decoration:none;">見る</a>
+        ${d.fixed ? '<span class="badge-fixed" title="サイトのコードで管理している資料です">固定</span>' : `
+        <button class="small-btn" data-edit="${esc(d.id)}" type="button">編集</button>
+        <button class="small-btn del-btn" data-del="${esc(d.id)}" type="button">削除</button>`}
+      </div>
+    </div>`).join('');
+  el.querySelectorAll('[data-edit]').forEach((b) => b.onclick = () => startEdit(b.dataset.edit));
+  el.querySelectorAll('[data-del]').forEach((b) => b.onclick = () => remove(b.dataset.del));
+}
+
+function startEdit(id) {
+  const d = current.find((x) => x.id === id);
+  if (!d) return;
+  resetForm();
+  editingId = id;
+  $('f-title').value = d.title || '';
+  $('f-category').value = d.category;
+  $('f-date').value = d.date || '';
+  $('f-size').value = d.size || '';
+  $('f-pages').value = d.pages || '';
+  $('f-desc').value = d.description || '';
+  $('form-title').textContent = '資料を編集する';
+  $('submit-btn').textContent = '更新する';
+  $('cancel-btn').style.display = 'block';
+  $('pdf-drop').querySelector('.dz-main').textContent = 'PDFを差し替えるときだけ、ここに新しいPDFを入れる';
+  setStatus('今のPDFのままにするなら、何もしなくて大丈夫です');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function remove(id) {
+  const d = current.find((x) => x.id === id);
+  if (!d || !confirm('「' + d.title + '」を削除します。公開ページからも消えます。よろしいですか？')) return;
+  try {
+    await post({ action: 'delete', id });
+    if (editingId === id) resetForm();
+    loadList();
+  } catch (e) { alert(e.message); }
+}
+
+window.addEventListener('beforeunload', () => {
+  if (uploadedNow.length) navigator.sendBeacon(API, new Blob([JSON.stringify({ password: PASS, action: 'discard', urls: uploadedNow })], { type: 'application/json' }));
+});
+</script>
+</body>
+</html>

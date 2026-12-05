@@ -68,10 +68,14 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   const TOKEN = process.env.BLOB_READ_WRITE_TOKEN;
-  const PASS  = process.env.ADMIN_PASSWORD || 'newvalley2025';
+  const PASS  = process.env.ADMIN_PASSWORD;
 
   if (!TOKEN) {
     return res.status(500).json({ error: 'Blob not configured. Please create a Vercel Blob store.' });
+  }
+
+  if (!PASS && req.method !== 'GET') {
+    return res.status(500).json({ error: 'ADMIN_PASSWORD が Vercel の Environment Variables に設定されていません' });
   }
 
   if (req.method === 'GET') {

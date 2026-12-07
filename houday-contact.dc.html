@@ -158,6 +158,12 @@ html{-webkit-text-size-adjust:100%;}
   <dc-import name="Footer" hint-size="100%,300px"></dc-import>
 </div>
 <script>
+(function(){var q=new URLSearchParams(location.search);
+ if(q.get('purpose')==='kengaku'){var r=document.querySelector('input[name=purpose][value="見学・体験をしたい"]');if(r)r.checked=true;}
+ var f=q.get('facility');if(f){var c=document.querySelector('input[name=facility][value="'+f.replace(/"/g,'')+'"]');if(c)c.checked=true;}
+})();
+</script>
+<script>
 function hdSubmit(e) {
   e.preventDefault();
   var form = e.target, box = form.parentNode, fd = new FormData(form), d = Object.fromEntries(fd.entries());

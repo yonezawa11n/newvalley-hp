@@ -124,8 +124,8 @@ html{-webkit-text-size-adjust:100%;}
 
         <h3>保護者の方について</h3>
         <div class="f"><label class="t">お名前<span class="req">必須</span></label><input type="text" name="name" required placeholder="山田 花子"></div>
-        <div class="f"><label class="t">電話番号</label><input type="tel" name="tel" inputmode="tel" placeholder="090-0000-0000"></div>
-        <div class="f"><label class="t">メールアドレス</label><input type="email" name="email" placeholder="example@email.com"><div class="hint">下で選ぶ連絡方法のほうは、必ずご入力ください。</div></div>
+        <div class="f"><label class="t">電話番号<span class="req">必須</span></label><input type="tel" name="tel" required inputmode="tel" placeholder="090-0000-0000"><div class="hint">お申し込み後のご連絡は、基本的にお電話で差し上げます。</div></div>
+        <div class="f"><label class="t">メールアドレス</label><input type="email" name="email" placeholder="example@email.com"></div>
 
         <h3>お子さんについて</h3>
         <div class="f"><label class="t">お子さんの年齢<span class="req">必須</span></label><input type="text" name="age" required placeholder="例：6歳（年長）、小学2年生"></div>
@@ -141,15 +141,12 @@ html{-webkit-text-size-adjust:100%;}
         <div class="f"><label class="t">気になっている事業所（いくつでも）</label><div class="chips"><label><input type="checkbox" name="facility" value="マーチ大和校">マーチ大和校</label><label><input type="checkbox" name="facility" value="マーチ町田校">マーチ町田校</label><label><input type="checkbox" name="facility" value="びよんど">びよんど</label><label><input type="checkbox" name="facility" value="まだわからない">まだわからない</label></div></div>
         <div class="f"><label class="t">ご相談内容・気になっていること</label><textarea name="message" placeholder="お子さんの様子や、聞いてみたいことなど"></textarea></div>
 
-        <h3>こちらからのご連絡</h3>
-        <div class="f"><label class="t">連絡方法はどちらがよいですか？<span class="req">必須</span></label><div class="chips"><label><input type="radio" name="contact" value="電話" required>電話</label><label><input type="radio" name="contact" value="メール" required>メール</label></div></div>
-
         <button type="submit" class="hd-btn" style="width:100%;font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:17px;color:#fff;background:#c86880;border:none;padding:18px;border-radius:999px;cursor:pointer;box-shadow:0 5px 0 #a9526a;">この内容で申し込む</button>
         <div class="hd-err" style="display:none;margin-top:12px;text-align:center;color:#c86880;font-size:13px;"></div>
       </form>
       <div class="hd-ok" style="display:none;text-align:center;padding:32px 0;">
         <h2 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:22px;color:#43332a;margin:0 0 12px;">お申し込みを受け付けました</h2>
-        <p style="font-size:14px;line-height:2;color:#6b6358;margin:0 0 24px;">ありがとうございます。<br>ご希望の連絡方法（<strong class="hd-way"></strong>）で、担当者からご連絡します。</p>
+        <p style="font-size:14px;line-height:2;color:#6b6358;margin:0 0 24px;">ありがとうございます。<br>担当者から<strong class="hd-way">お電話</strong>でご連絡します。</p>
         <a href="houkago-day.dc.html" style="text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:#c86880;padding:12px 28px;border-radius:999px;">放課後等デイサービスのページへ</a>
       </div>
     </div>
@@ -169,8 +166,8 @@ function hdSubmit(e) {
   var form = e.target, box = form.parentNode, fd = new FormData(form), d = Object.fromEntries(fd.entries());
   var err = box.querySelector('.hd-err'), btn = box.querySelector('.hd-btn');
   err.style.display = 'none';
-  var need = d.contact === '電話' ? d.tel : d.email;
-  if (!String(need || '').trim()) { err.textContent = (d.contact === '電話' ? '電話番号' : 'メールアドレス') + 'を入力してください。'; err.style.display = 'block'; return; }
+  d.contact = '電話';
+  if (!String(d.tel || '').trim()) { err.textContent = '電話番号を入力してください。'; err.style.display = 'block'; return; }
   var fac = fd.getAll('facility').join('、') || '未選択';
   var msg = ['ご用件：' + d.purpose, '希望の連絡方法：' + d.contact, '', 'お子さんの年齢：' + d.age,
     '学校：' + (d.schoolStatus || '未選択') + ' ' + (d.school || ''), '受給者証：' + (d.jukyu || '未選択'),
@@ -179,7 +176,7 @@ function hdSubmit(e) {
   fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name: d.name, email: d.email, tel: d.tel, facility: fac, type: '放デイ ' + d.purpose + '（連絡希望：' + d.contact + '）', message: msg }) })
     .then(function (r) { return r.json(); })
-    .then(function (r) { if (!r.ok) throw 0; form.style.display = 'none'; box.querySelector('.hd-way').textContent = d.contact; box.querySelector('.hd-ok').style.display = 'block'; scrollTo(0, 0); })
+    .then(function (r) { if (!r.ok) throw 0; form.style.display = 'none'; box.querySelector('.hd-ok').style.display = 'block'; scrollTo(0, 0); })
     .catch(function () { err.textContent = '送信できませんでした。時間をおいて再度お試しください。'; err.style.display = 'block'; btn.disabled = false; btn.textContent = 'この内容で申し込む'; });
 }
 </script>

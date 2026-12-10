@@ -14,6 +14,89 @@
 
 var NEWS_DATA = [
   {
+    id: 'kyodo-kenshu-2026-12',
+    date: '2026-12-10',
+    category: 'お知らせ',
+    title: '12月17日・18日・19日に「強度行動障害支援者養成研修（基礎・実践）」をオンラインで開催します',
+    excerpt: 'おかげさまで毎月開催できるようになった、リフルカレッジの強度行動障害支援者養成研修（基礎・実践）。12月は17日（木）〜19日（土）にZoomで開催します。お申込みは12月11日（金）まで、ご入金は12月14日（月）までです。資格を取るとどんな仕事で役立つかもまとめました。',
+    image: '',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">当社が運営する研修校「<strong>リフルカレッジ（LIFUL College）</strong>」の<strong>強度行動障害支援者養成研修（基礎・実践）</strong>は、おかげさまでたくさんの方に受講いただき、<strong>毎月開催できるようになりました</strong>。受講してくださった皆さま、本当にありがとうございます。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">12月は、17日・18日・19日に開催します。講師は現役の支援者なので、現場ですぐ使える内容です。</p>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">日程</h3>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li>12月17日（木）9:30〜18:50　基礎研修 1日目</li>
+        <li>12月18日（金）9:30〜13:40　基礎研修 2日目</li>
+        <li>12月18日（金）14:30〜18:40　実践研修 1日目</li>
+        <li>12月19日（土）9:30〜18:50　実践研修 2日目</li>
+      </ul>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">3日間で基礎と実践をまとめて受けられます。基礎のみ（17日・18日）、実践のみ（18日・19日）の受講もできます。</p>
+      <div style="background:#fff4ec;border:2px solid #e8b48f;border-radius:16px;padding:20px 24px;margin:20px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0;"><strong>お申込み：12月11日（金）まで</strong><br><strong>ご入金：12月14日（月）まで</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:8px 0 0;">テキストなどの教材は、受講前にご自宅へ郵送しています。締切ギリギリのお申込みだと、教材が間に合わず受講できなくなることがありますので、<strong>お早めのお申込み</strong>をおすすめします。定員は10名です。</p>
+      </div>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">研修の内容</h3>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li><strong>受講方法</strong>：オンライン（Zoom）。ご自宅や事業所から受講できます（カメラはオンでお願いします）</li>
+        <li><strong>指定・修了証</strong>：埼玉県の指定を受けた研修です。修了証は全国で有効。試験はなく、全科目を受講すると修了です</li>
+        <li><strong>基礎研修</strong>：行動の背景の考え方／障がい特性の理解／伝わるコミュニケーション／わかりやすい環境づくり／権利擁護と支援者の心構え</li>
+        <li><strong>実践研修</strong>：情報の整理／支援計画・支援手順の作成／記録を使った振り返り／チームで一貫した支援</li>
+      </ul>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">受講料（税込・1名）</h3>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li>基礎＋実践セット：<strong>37,400円</strong>（テキスト代込み）</li>
+        <li>基礎のみ：20,900円（テキスト代込み）</li>
+        <li>実践のみ：17,600円（テキストをお持ちでない方は別途3,520円）</li>
+      </ul>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">お支払いは銀行振込です。法人でのお申込み（請求書払い）にも対応しています。</p>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">この資格は、どんな仕事で役立つの？</h3>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">強度行動障害支援者養成研修は、自傷や他害など、強い行動の表れがある方を支えるための研修です。修了すると、たとえば次のような場面で役立ちます。</p>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:16px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 4px;"><strong>① 放課後等デイサービス・児童発達支援</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:0;">「強度行動障害児支援加算」は、実践研修の修了者を配置していることが要件のひとつです。</p>
+      </div>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:16px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 4px;"><strong>② 行動援護（外出のサポート）</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:0;">行動援護のヘルパーとして働くための研修要件として、基礎・実践の修了が認められています（あわせて一定の実務経験が必要です）。</p>
+      </div>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:16px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 4px;"><strong>③ 重度訪問介護</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:0;">基礎研修の修了で、行動障害のある方への重度訪問介護に従事できるようになります。</p>
+      </div>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:16px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 4px;"><strong>④ 生活介護・グループホーム・短期入所など</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:0;">「重度障害者支援加算」で、基礎研修の修了者は支援を行う職員として、実践研修の修了者は支援計画をつくる職員として位置づけられています。</p>
+      </div>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:16px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 4px;"><strong>⑤ 相談支援</strong></p>
+        <p style="font-size:14px;line-height:1.9;color:#6b6358;margin:0;">実践研修まで修了すると、相談支援の体制加算の対象になります。</p>
+      </div>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">加算や資格のことだけでなく、「行動の背景を考える」「伝わる工夫をする」「チームで同じ支援をする」という考え方は、どの現場でも、毎日の支援の土台になります。</p>
+      <p style="font-size:13px;line-height:1.9;color:#a99c8f;">※加算は、研修を修了するだけで算定できるものではありません。対象となる方の要件・支援計画の作成・記録・届出などが必要です。制度の内容は改定されることがあるため、最新の情報は自治体・厚生労働省の資料でご確認ください。</p>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">お申込み</h3>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">リフルカレッジのホームページから、Webフォーム（約3分）でお申込みいただけます。教材の郵送があるため、お早めにお申込みください。締切を過ぎた方は、次回（2027年1月）の日程もご確認ください。</p>
+      <div style="background:#faf7f0;border-radius:16px;padding:20px 24px;margin:20px 0;">
+        <p style="font-size:15px;line-height:2.0;color:#43332a;margin:0 0 6px;"><strong>12月の受講お申込みURL</strong></p>
+        <ul style="font-size:14px;line-height:1.9;color:#6b6358;padding-left:1.4em;margin:0;">
+          <li>基礎＋実践セット（12/17〜19）：<br><a href="https://www.liful-college.com/apply.html?offer=kyodo-2612-set" target="_blank" rel="noopener" style="color:#4a7a3f;word-break:break-all;">https://www.liful-college.com/apply.html?offer=kyodo-2612-set</a></li>
+          <li>基礎のみ（12/17〜18）：<br><a href="https://www.liful-college.com/apply.html?offer=kyodo-2612-kiso" target="_blank" rel="noopener" style="color:#4a7a3f;word-break:break-all;">https://www.liful-college.com/apply.html?offer=kyodo-2612-kiso</a></li>
+          <li>実践のみ（12/18〜19）：<br><a href="https://www.liful-college.com/apply.html?offer=kyodo-2612-jissen" target="_blank" rel="noopener" style="color:#4a7a3f;word-break:break-all;">https://www.liful-college.com/apply.html?offer=kyodo-2612-jissen</a></li>
+          <li>研修の詳しい内容：<br><a href="https://www.liful-college.com/kyodo.html" target="_blank" rel="noopener" style="color:#4a7a3f;word-break:break-all;">https://www.liful-college.com/kyodo.html</a></li>
+        </ul>
+        <p style="font-size:13px;line-height:1.8;color:#a99c8f;margin:10px 0 0;">※当日のZoomの参加URLは、お申込み・ご入金のあとに「受講のご案内」でお送りします。</p>
+      </div>
+      <div style="text-align:center;margin:32px 0 0;display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <a href="https://www.liful-college.com/apply.html?offer=kyodo-2612-set" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#4a7a3f;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #3a6131;">12月の研修に申し込む →</a>
+        <a href="https://www.liful-college.com/kyodo.html" target="_blank" rel="noopener" style="text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:14px;color:#6f9fc1;">研修の詳しい内容を見る（リフルカレッジ）→</a>
+      </div>
+    `
+  },
+  {
     id: 'biz-hp-update-day1-2026-12',
     date: '2026-12-04',
     category: 'お知らせ',

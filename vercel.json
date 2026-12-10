@@ -21,13 +21,8 @@
       "permanent": true
     },
     {
-      "source": "/xmobile.dc.html",
-      "destination": "/business/mobile/",
-      "permanent": true
-    },
-    {
       "source": "/xmobile-detail.dc.html",
-      "destination": "/business/mobile/",
+      "destination": "/xmobile.dc.html",
       "permanent": true
     }
   ],

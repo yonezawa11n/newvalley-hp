@@ -14,6 +14,21 @@
 
 var NEWS_DATA = [
   {
+    id: 'chiiki-renkei-2026-12',
+    date: '2026-12-11',
+    category: 'お知らせ',
+    title: 'DX・ITデザイン事業とモバイル事業を「地域連携事業部」にまとめました',
+    excerpt: 'これまでのDX・ITデザイン事業とモバイル事業をひとつにまとめ、「NewValley 地域連携事業部」として、福祉・介護の事業所さまのご相談をひとつの窓口でお受けします。',
+    image: '',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">これまでの<strong>DX・ITデザイン事業</strong>と<strong>モバイル事業</strong>をひとつにまとめ、「NewValley 地域連携事業部」になりました。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">訪問介護アプリ「Y ONE」、ホームページ・採用ページ制作、スマホの見直し・修理、職員研修を、ひとつの窓口でご相談いただけます。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">エックスモバイルは、2026年12月1日から正規代理店としてご案内しています。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">ホームページのメニューも「地域連携事業部」にまとめました。以前のDX・ITデザインのページをブックマークしている方は、新しいページへ自動でご案内します。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;"><a href="/business/" style="color:#3F5F27;">地域連携事業部のページへ →</a><br><a href="/xmobile.dc.html" style="color:#3F5F27;">エックスモバイル正規代理店のページへ →</a></p>
+    `
+  },
+  {
     id: 'kyodo-kenshu-2026-12',
     date: '2026-12-10',
     category: 'お知らせ',

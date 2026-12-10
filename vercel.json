@@ -1,7 +1,35 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/find.dc.html", "permanent": false },
-    { "source": "/shomei.dc.html", "destination": "/taishoku.dc.html", "permanent": true }
+    {
+      "source": "/",
+      "destination": "/find.dc.html",
+      "permanent": false
+    },
+    {
+      "source": "/shomei.dc.html",
+      "destination": "/taishoku.dc.html",
+      "permanent": true
+    },
+    {
+      "source": "/dx.dc.html",
+      "destination": "/business/web/",
+      "permanent": true
+    },
+    {
+      "source": "/it-design.dc.html",
+      "destination": "/business/web/",
+      "permanent": true
+    },
+    {
+      "source": "/xmobile.dc.html",
+      "destination": "/business/mobile/",
+      "permanent": true
+    },
+    {
+      "source": "/xmobile-detail.dc.html",
+      "destination": "/business/mobile/",
+      "permanent": true
+    }
   ],
   "crons": [
     {

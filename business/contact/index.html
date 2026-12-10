@@ -42,7 +42,7 @@
   <p class="lbl en">Contact</p>
   <h2 class="h2">お問い合わせ方法</h2>
   <div class="ways rv">
-    <a class="way" href="tel:08078934021"><span class="en">Tel</span><b>080-7893-4021</b><span>NewValley 地域連携事業部</span></a>
+    <a class="way" href="tel:0462067238"><span class="en">Tel</span><b>046-206-7238</b><span>NewValley 地域連携事業部</span></a>
     <a class="way" href="mailto:nv.business@newvalleyhp.com"><span class="en">Mail</span><b>nv.business@newvalleyhp.com</b><span>タップでメールを作成</span></a>
     <a class="way" href="#form"><span class="en">Form</span><b>下のフォームから</b><span>24時間受付</span></a>
   </div>
@@ -86,7 +86,7 @@
       body: JSON.stringify({ dept: 'business', name: d.name, email: d.email, tel: d.tel, facility: d.facility, type: '地域連携事業部へのお問い合わせ', message }) })
       .then(r => r.json())
       .then(r => { if (!r.ok) throw 0; form.style.display = 'none'; document.getElementById('ok').style.display = 'block'; })
-      .catch(() => { err.textContent = '送信できませんでした。お手数ですが、お電話（080-7893-4021）でご連絡ください。'; err.style.display = 'block'; btn.disabled = false; btn.textContent = '送信する'; });
+      .catch(() => { err.textContent = '送信できませんでした。お手数ですが、お電話（046-206-7238）でご連絡ください。'; err.style.display = 'block'; btn.disabled = false; btn.textContent = '送信する'; });
   });
 }
 </script>

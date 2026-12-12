@@ -54,7 +54,11 @@
     <div class="f"><label class="l">気になるサービス（いくつでも）</label><div class="opts">
       <label><input type="checkbox" name="svc" value="Y ONE"> Y ONE</label>
       <label><input type="checkbox" name="svc" value="ホームページ制作"> ホームページ制作</label>
-      <label><input type="checkbox" name="svc" value="スマホの見直し・修理"> スマホの見直し・修理</label>
+      <label><input type="checkbox" name="svc" value="格安スマホ"> 格安スマホ</label>
+      <label><input type="checkbox" name="svc" value="スマホの修理"> スマホの修理</label>
+      <label><input type="checkbox" name="svc" value="オリジナルアプリ制作"> オリジナルアプリ制作</label>
+      <label><input type="checkbox" name="svc" value="イベント用アプリ"> イベント用アプリ</label>
+      <label><input type="checkbox" name="svc" value="録音から議事録作成"> 録音から議事録作成</label>
       <label><input type="checkbox" name="svc" value="職員研修"> 職員研修</label>
       <label><input type="checkbox" name="svc" value="まだ決めていない"> まだ決めていない</label></div></div>
     <div class="f"><label class="l" for="fac">事業所名・会社名<span class="req">必須</span></label><input type="text" id="fac" name="facility" required autocomplete="organization" placeholder="例：〇〇訪問介護事業所"></div>
@@ -68,6 +72,10 @@
   <div class="ok" id="ok" role="status"><h3>送信しました</h3><p>お問い合わせありがとうございます。<br>地域連携事業部の担当者から、あらためてご連絡します。</p></div>
 </div></section>
 <script>
+{
+  const q = new URLSearchParams(location.search).get('svc');
+  if (q) q.split(',').forEach(v => { const c = document.querySelector('input[name=svc][value="' + v.replace(/"/g, '') + '"]'); if (c) c.checked = true; });
+}
 {
   const form = document.getElementById('form');
   const err = form.querySelector('.msg');

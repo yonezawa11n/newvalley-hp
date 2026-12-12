@@ -456,3 +456,4 @@ form input:focus,form textarea:focus{ border-color:var(--grn); box-shadow:0 0 0 
 .nd-else a{ color:var(--dg); font-weight:700; }
 @media (max-width:900px){ .ndg{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:420px){ .nd{ padding:18px 14px 14px; } .nd b{ font-size:15px; } }
+.pt.flow .q::before{ content:"STEP　"; }

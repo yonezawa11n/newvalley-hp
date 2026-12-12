@@ -456,3 +456,20 @@ form input:focus,form textarea:focus{ border-color:var(--grn); box-shadow:0 0 0 
 .nd-else a{ color:var(--dg); font-weight:700; }
 @media (max-width:900px){ .ndg{ grid-template-columns:repeat(2,1fr); } }
 @media (max-width:420px){ .nd{ padding:18px 14px 14px; } .nd b{ font-size:15px; } }
+
+/* hero: 事業モザイク */
+.kv-mosaic{ display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:auto auto; gap:16px; }
+.kv-mosaic .mo{ display:block; color:var(--k); text-decoration:none; animation:moin .9s cubic-bezier(.2,.7,.2,1) both; }
+.kv-mosaic .mo:nth-child(2){ animation-delay:.12s } .kv-mosaic .mo:nth-child(3){ animation-delay:.24s } .kv-mosaic .mo:nth-child(4){ animation-delay:.36s }
+.kv-mosaic .mo-yone{ grid-column:1 / -1; }
+.kv-mosaic .frm,.kv-mosaic .pic{ display:block; background:#fff; border:1px solid var(--g2); border-radius:12px; overflow:hidden; box-shadow:0 18px 40px rgba(47,66,32,.14); transition:transform .3s, box-shadow .3s; }
+.kv-mosaic .frm i{ display:block; height:18px; background:#eef1e6; }
+.kv-mosaic img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; }
+.kv-mosaic .mo-yone img{ aspect-ratio:1860/900; }
+.kv-mosaic .pic img{ aspect-ratio:16/11.1; object-position:center; }
+.kv-mosaic b{ display:block; margin-top:8px; font-size:13px; }
+.kv-mosaic b .en{ display:inline-block; font-size:10px; color:var(--grn); letter-spacing:.12em; margin-right:8px; }
+.kv-mosaic .mo:hover .frm,.kv-mosaic .mo:hover .pic{ transform:translateY(-4px); box-shadow:0 24px 48px rgba(47,66,32,.2); }
+@keyframes moin{ from{ opacity:0; transform:translateY(20px); } to{ opacity:1; transform:none; } }
+@media (max-width:600px){ .kv-mosaic{ gap:10px; } .kv-mosaic b{ font-size:11px; } .kv-mosaic b .en{ display:block; } }
+@media (prefers-reduced-motion:reduce){ .kv-mosaic .mo{ animation:none; } }

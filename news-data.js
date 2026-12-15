@@ -14,6 +14,22 @@
 
 var NEWS_DATA = [
   {
+    id: 'jihatsu-houday-opening-april-2026-12',
+    date: '2026-12-15',
+    category: '採用情報',
+    title: '新規事業所の開所時期についてのお知らせ',
+    excerpt: '2月開所予定で準備を進めていた児童発達支援・放課後等デイサービス（併設）は、開所を延期し、4月の開所に向けて準備を進めています。オープニングスタッフは、これまでどおり募集中です。',
+    image: 'uploads/marchyamato.jpg',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">2月開所予定で準備を進めていた<strong>児童発達支援・放課後等デイサービス（併設）</strong>は、開所を延期することになりました。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">現在は<strong>2027年4月の開所</strong>に向けて準備を進めています。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;"><strong>オープニングスタッフは、これまでどおり募集中です。</strong>「まずは話を聞いてみたい」という方も大歓迎です。</p>
+      <div style="text-align:center;margin:32px 0 0;">
+        <a href="recruit-march-part.dc.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#ff6a13;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #c94f08;">募集内容を見る</a>
+      </div>
+    `
+  },
+  {
     id: 'chiiki-renkei-2026-12',
     date: '2026-12-11',
     category: 'お知らせ',
@@ -140,11 +156,11 @@ var NEWS_DATA = [
     id: 'jihatsu-houday-opening-2026-12',
     date: '2026-12-02',
     category: '採用情報',
-    title: '大和市の新しい児童発達支援・放課後等デイ（2027年2月オープン予定）のスタッフを募集しています',
-    excerpt: '2027年2月、大和市に児童発達支援と放課後等デイサービスを併設した事業所をオープンします。児童指導員の資格をお持ちの常勤スタッフを8名募集中です。運転免許がなくても応募できます（免許がある方は優遇）。面接は12月から、入社は2月〜4月など後からでも大丈夫です。',
+    title: '大和市の新しい児童発達支援・放課後等デイ（2027年4月オープン予定）のスタッフを募集しています',
+    excerpt: '2027年4月、大和市に児童発達支援と放課後等デイサービスを併設した事業所をオープンします。児童指導員の資格をお持ちの常勤スタッフを8名募集中です。運転免許がなくても応募できます（免許がある方は優遇）。面接は12月から、入社は2月〜4月など後からでも大丈夫です。',
     image: 'uploads/marchyamato.jpg',
     body: `
-      <p style="font-size:15px;line-height:2.0;color:#6b6358;">2027年2月、大和市に<strong>児童発達支援と放課後等デイサービスを併設した新しい事業所</strong>をオープンします。オープンに向けて、一緒に事業所をつくっていくスタッフを募集しています。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">2027年4月、大和市に<strong>児童発達支援と放課後等デイサービスを併設した新しい事業所</strong>をオープンします。オープンに向けて、一緒に事業所をつくっていくスタッフを募集しています。</p>
       <p style="font-size:15px;line-height:2.0;color:#6b6358;">募集の内容</p>
       <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
         <li>職種：児童指導員（正社員・短時間社員・パート）</li>
@@ -236,7 +252,7 @@ var NEWS_DATA = [
     date: '2026-11-04',
     category: '採用情報',
     title: '採用ページ「まだ福祉の仕事、NewValleyとやってないの？」を公開しました',
-    excerpt: '放課後等デイサービス・訪問介護スタッフの採用ページを公開しました。働きやすさにつながる5つの約束や、募集職種・給与、応募までの流れをまとめています。2027年2月オープン予定の新規事業所のオープニングスタッフも募集中です。',
+    excerpt: '放課後等デイサービス・訪問介護スタッフの採用ページを公開しました。働きやすさにつながる5つの約束や、募集職種・給与、応募までの流れをまとめています。2027年4月オープン予定の新規事業所のオープニングスタッフも募集中です。',
     image: 'uploads/oshirase/saiyou-lp.jpg',
     body: `
       <p style="font-size:15px;line-height:2.0;color:#6b6358;">放課後等デイサービス（マーチ・びよんど）と訪問介護（クラージュ）のスタッフを募集する採用ページ<strong>「まだ福祉の仕事、NewValleyとやってないの？」</strong>を公開しました！</p>
@@ -247,7 +263,7 @@ var NEWS_DATA = [
         <li>募集職種と給与・勤務時間（放課後等デイ／訪問介護）</li>
         <li>応募までの流れ・よくある質問</li>
       </ul>
-      <p style="font-size:15px;line-height:2.0;color:#6b6358;">また、<strong>2027年2月に大和市で新しい放課後等デイサービスがオープン予定</strong>です。オープニングスタッフを募集しています。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">また、<strong>2027年4月に大和市で新しい放課後等デイサービスがオープン予定</strong>です。オープニングスタッフを募集しています。</p>
       <p style="font-size:15px;line-height:2.0;color:#6b6358;">「話だけ聞いてみたい」という方も大歓迎です。LINEやエントリーフォームから気軽にご連絡ください。</p>
       <div style="text-align:center;margin:32px 0 0;">
         <a href="careers/saiyou/" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#ff6a13;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #c94f08;">採用ページを見る →</a>

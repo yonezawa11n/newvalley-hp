@@ -14,7 +14,7 @@
     // 短時間社員（契約社員）は正社員の何割で計算するか
     ratio: { ft: 1, s32: 0.8, s28: 0.7 },
     // 放デイ パートの時給（円）
-    partWage: [1226, 1500],
+    partWage: [1279, 1500],
     weeksPerYear: 52,
     // 資格手当（訪問介護の正社員の例・月額・円）
     allowance: { kaifuku: 5000, jitsumu: 4000, shoninsha: 2000, kodo: 1000 }

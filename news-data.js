@@ -14,6 +14,40 @@
 
 var NEWS_DATA = [
   {
+    id: 'chukan-keiei-keikaku-2026-12',
+    date: '2026-12-21',
+    category: 'イベント',
+    title: '第11期 中間経営計画発表会を開催しました',
+    excerpt: '12月9日、NewValleyで初めてとなる中間経営計画発表会を開催しました。上半期の振り返りとこれからの計画の共有、安全運転表彰、そしてビンゴ大会。当日の様子を動画でご覧いただけます。',
+    image: 'uploads/oshirase/chukan-2026-bingo.jpg',
+    body: `
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">12月9日、<strong>第11期 中間経営計画発表会</strong>を開催しました。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">年に1回の経営計画発表会から半年。計画の振り返りと、スタッフの交流の場として、今回初めて開いた会です。スタッフは50名を超えました。</p>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">当日の様子（動画・約3分）</h3>
+      <div style="text-align:center;margin:16px 0;">
+        <video controls playsinline preload="none" poster="uploads/oshirase/chukan-2026-poster.jpg" style="width:100%;max-width:360px;aspect-ratio:9/16;border-radius:16px;background:#f3eee6;"><source src="uploads/oshirase/chukan-2026.mp4" type="video/mp4"></video>
+        <p style="font-size:13px;line-height:1.8;color:#6b6358;margin:8px 0 0;">再生すると音が出ます</p>
+      </div>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">会の内容</h3>
+      <ul style="font-size:15px;line-height:2.0;color:#6b6358;padding-left:1.4em;">
+        <li><strong>社長から</strong>：上半期の振り返りと、これからの計画</li>
+        <li><strong>福祉事業部長から</strong>：事業部の発表</li>
+        <li><strong>安全運転表彰</strong>：日頃から安全運転を徹底しているスタッフを表彰</li>
+        <li><strong>ビンゴ大会</strong>：景品は総額15万円。1等は Nintendo Switch 2</li>
+      </ul>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">ビンゴ大会は、スマホに表示されたカードを見ながら、会場みんなで盛り上がりました。</p>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">これからも笑顔で、お仕事もプライベートも楽しめる会社でありたいと思っています。</p>
+
+      <h3 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:18px;color:#43332a;margin:36px 0 12px;">一緒に働く仲間を募集しています</h3>
+      <p style="font-size:15px;line-height:2.0;color:#6b6358;">訪問介護と放課後等デイサービスを中心に、スタッフを募集しています。来年4月から働きたいと考えている方も、ぜひご連絡ください。</p>
+      <div style="text-align:center;margin:32px 0 0;">
+        <a href="kyujin.dc.html" style="display:inline-flex;align-items:center;text-decoration:none;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:16px;color:#fff;background:#ff6a13;padding:16px 36px;border-radius:999px;box-shadow:0 4px 0 #c94f08;">募集中のお仕事を見る</a>
+      </div>
+    `
+  },
+  {
     id: 'jihatsu-houday-opening-april-2026-12',
     date: '2026-12-15',
     category: '採用情報',
